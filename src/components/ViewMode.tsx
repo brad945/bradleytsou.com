@@ -89,54 +89,58 @@ export function SimpleToggle() {
       onClick={toggle}
       aria-pressed={simple}
       /*
-        **Pinned to the viewport, and rendered once for both views** — see
+        **Pinned to the viewport and rendered once for both views** — see
         `ProfileView`, which is the only thing that mounts it. Bradley asked
         for it to "just be the same position of wherever it is consistently",
         and sitting in each view's own layout could only ever approximate
-        that: in the dense header it rode the Level row, which moves to a
-        different part of the grid below `lg`, and in the simple column it
-        tracked the centred block, sliding in on a narrow window and out on a
-        wide one. One element outside both trees is the same position by
-        construction rather than by arithmetic that has to be re-checked.
+        that. One element outside both trees is the same position by
+        construction. (The last 10px of drift was not this element at all: a
+        page that scrolls has a 10px narrower layout viewport than one that
+        doesn't, so `right` resolved differently per view. `scrollbar-gutter`
+        in `globals.css` is the fix.)
 
-        `z-50` clears everything on either page (the highest else is one
-        `z-[60]` and nothing on this route uses it). It would paint above the
-        nav anyway — the nav isn't positioned — but the sidebar menus and
-        Exy's own layer are, and this has to stay clickable over them.
+        **Opaque, which is what makes overlapping legible.** Above ~1280 it
+        sits in the dark surround right of the nav's own column and touches
+        nothing; below that it lands on the nav. Transparent, that was two
+        strings of text printed through each other. `bg-chrome` is the nav's
+        own fill, so where it lands on the bar it reads as part of it.
 
-        **The chip is what makes one fixed position survivable.** Above about
-        1280 the switch sits in the dark surround right of the nav's own
-        column and touches nothing; below that it lands on the nav's
-        `brad945 / $0.21` cluster, and at phone width on the nav items
-        themselves. Transparent, that was two strings of text printed over
-        each other and neither legible — measured at 390, "simplistic mode"
-        straight through "ABOUT". Opaque, it covers instead of colliding,
-        which is the version of overlapping that can actually be read.
-        `bg-chrome` is the nav's own fill, so where it lands on the bar it
-        reads as part of it rather than as something dropped on top.
+        `z-50` clears everything on either page. It would paint above the nav
+        anyway — the nav isn't positioned — but the sidebar menus and Exy's
+        layer are, and this has to stay clickable over them.
       */
-      className={`fixed right-5 top-5 z-50 inline-flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-chrome px-3.5 py-2 text-[15px] transition-colors ${
-        simple
-          ? "text-bright/70 hover:text-bright"
-          : "text-muted hover:text-copy"
-      }`}
+      className="group/sw fixed right-5 top-5 z-50 inline-flex shrink-0 items-center gap-3 rounded-full bg-chrome/95 py-2 pl-4 pr-[11px] shadow-[0_1px_12px_rgba(0,0,0,0.45)] ring-1 ring-line/70 backdrop-blur-sm transition-[box-shadow,background-color] hover:bg-chrome hover:ring-line"
     >
-      <span className="whitespace-nowrap">simplistic mode</span>
       {/*
-        34x18 track, 12px knob, 3px inset — sized up from 26x14/8 at his
-        request to "make it bigger overall". Written out per state rather than
-        interpolated: Tailwind's scanner reads source as text and cannot see a
-        class name assembled at runtime.
+        One label in both states, with the colour carrying which one it is —
+        a control whose *words* change is a button, and this is a switch.
       */}
       <span
-        className={`relative h-[18px] w-[34px] rounded-full border transition-colors ${
-          simple ? "border-link bg-link/25" : "border-line bg-panel2"
+        className={`whitespace-nowrap text-[14px] leading-none transition-colors ${
+          simple ? "text-bright" : "text-muted group-hover/sw:text-copy"
+        }`}
+      >
+        simplistic mode
+      </span>
+
+      {/*
+        40x22 track, 16px knob, 3px inset, so the knob travels 18px.
+
+        **No border on the track and the knob moves on `transform`.** The
+        first pass had both, and both are why it read as hand-made: a ring
+        inside a ring at this size is two hairlines fighting, and animating
+        `left` moves a box by relayout, which is what made the travel look
+        slightly stepped against the colour fade beside it.
+      */}
+      <span
+        className={`relative h-[22px] w-[40px] shrink-0 rounded-full transition-colors duration-200 ${
+          simple ? "bg-link" : "bg-ink/20 group-hover/sw:bg-ink/25"
         }`}
         aria-hidden
       >
         <span
-          className={`absolute top-[3px] h-[12px] w-[12px] rounded-full transition-all ${
-            simple ? "left-[19px] bg-link" : "left-[3px] bg-muted"
+          className={`absolute left-[3px] top-[3px] h-[16px] w-[16px] rounded-full bg-bright shadow-[0_1px_2px_rgba(0,0,0,0.5)] transition-transform duration-200 ease-out ${
+            simple ? "translate-x-[18px]" : "translate-x-0"
           }`}
         />
       </span>

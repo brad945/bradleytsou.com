@@ -13,6 +13,20 @@
        target only ~120px down the page left the nav half cut off.) */
     scroll-behavior: smooth;
     scroll-padding-top: 64px;
+    /* Reserve the scrollbar's 10px whether or not the page scrolls.
+       Without it the layout viewport is 10px narrower on a page that
+       scrolls than on one that doesn't, so anything `position: fixed` to
+       the right edge jumps by exactly that when the two swap — measured on
+       the view switch: left 1226.5 on the profile, 1236.5 on the
+       simplistic page. It also stops the centred column shifting by 5px
+       between a short route and a long one.
+
+       `overflow-y: scroll` rather than `scrollbar-gutter: stable`, which
+       is the modern spelling and does nothing here: Chrome ignores the
+       gutter on a root element whose scrollbar is customised through
+       `::-webkit-scrollbar`, which this one is, 30 lines down. Verified —
+       the property computed as `stable` and the viewport stayed 1440. */
+    overflow-y: scroll;
   }
 
   body {
