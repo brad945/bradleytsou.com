@@ -620,7 +620,7 @@ export const roles: Role[] = [
     start: "May 2026",
     end: "Aug 2026",
     location: "San Diego, CA",
-    blurb: "Portal cybersecurity systems; Verdegard IT operations.",
+    blurb: "Agent evaluation and harness work.",
     url: "https://www.medimpact.com",
   },
   {

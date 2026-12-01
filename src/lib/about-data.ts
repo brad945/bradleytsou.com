@@ -106,13 +106,16 @@ export type BioSegment = string | { text: string; href: string };
  * two or three first-person sentences with the orgs linked inside them, and
  * that is what this is.
  *
- * **TODO(bradley): all of it is a draft meant to be rewritten.** He asked
- * for one written with "placeholders for me to tweak for added personality",
- * so the first two paragraphs are transcribed off `roles` with nothing
- * invented, and the third is a real attempt at the personal close both
- * references end on — with its own comment marking, clause by clause, which
- * bits are facts and which are mine to replace. Rewrite any of it; the whole
- * point is that it ends up in his voice rather than in a derived one.
+ * The first two paragraphs are transcribed off `roles` with nothing invented
+ * — still **TODO(bradley)** in the sense that they're written *about* him
+ * rather than *by* him, and a rewrite is welcome. The third is his own, given
+ * verbatim in chat.
+ *
+ * Autonomous Search and Hologram are named in paragraph two but **have no
+ * `roles` entry**, so they appear here and nowhere else on the site — not in
+ * the Experience list below, not on the profile page. They also aren't
+ * linked, because no URL has been given for either. Both are one edit away
+ * whenever that changes.
  *
  * Lowercase on purpose, to sit with `aboutText` and the "i love" line above
  * it. Proper nouns keep their capitals.
@@ -133,37 +136,26 @@ export const simpleBio: BioSegment[][] = [
     ".",
   ],
   [
-    "before that i worked on portal cybersecurity and IT operations at ",
+    "before that i did agent evaluation and harness work at ",
     { text: "MedImpact", href: "https://www.medimpact.com" },
     ", and modeled dining-hall waste against behavioral-economics theory at ",
     { text: "UCSB", href: "https://www.ucsb.edu" },
-    ". further back i built website UI for local startups and taught math, violin and piano at ",
+    ". i've worked for a couple of startups too — Autonomous Search and Hologram — and further back built website UI and taught math, violin and piano at ",
     { text: "BRI Youth", href: "https://briyouth.wixsite.com/briyouth" },
     ".",
   ],
   /*
-   * **TODO(bradley): this paragraph is the one to rewrite.** It is a real
-   * draft rather than a blank, because a blank wasn't what he asked for — but
-   * it is the only run here with anything invented in it, so here is exactly
-   * what is what:
+   * **His, verbatim, given in chat** — this replaces the draft that used to
+   * sit here, so the only thing left on this page that nobody wrote is the
+   * two paragraphs above, which are transcribed off `roles`.
    *
-   * Grounded, and checkable on this site:
-   *   - CS2 and Valorant are his games (`favoriteGame`, and the brief).
-   *   - Violin and piano, and teaching them, are in the BRI Youth role —
-   *     transcribed from LinkedIn, so they're his.
-   *   - Exy is a real dog and really is on the profile page.
-   *
-   * Invented, and the parts to replace with something true:
-   *   - "still play most days" — a guess at how often.
-   *   - "i read more than i finish" — he has a shelf in `books`; whether he
-   *     finishes them is not recorded anywhere.
-   *
-   * Note what it deliberately doesn't draw on: `inventory` in this file is
-   * marked all-placeholder except Exy, so the boba and the built desktop and
-   * the knife are not facts yet and have no business in a sentence about him.
+   * Note the casing: he typed this one in sentence case while `aboutText` and
+   * the two paragraphs above it are lowercase. Left exactly as he wrote it
+   * rather than harmonised, because changing someone's own words to match a
+   * house style is the thing this file exists not to do.
    */
   [
-    "outside of that it's mostly CS2 and Valorant, and violin and piano — i taught both for years and still play most days. i read more than i finish. the dog wandering around the other version of this page is real; his name is Exy, and clicking his tail is the entire point of him.",
+    "Outside, I play basketball and workout for fun. I also love to invest (fade day trading), playing CS2, tutoring violin and piano, and doing music composition/production.",
   ],
 ];
 
