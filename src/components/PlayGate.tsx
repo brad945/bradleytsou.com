@@ -14,8 +14,9 @@ import { usePlayMode } from "@/components/PlayMode";
  * `dynamic` fetches its chunk on mount. A locked visitor never mounts it, so
  * they never download it either — the lock costs nothing and saves 170 kB.
  *
- * No hint about where the egg is. "Hidden" was the word in the request, and a
- * locked door that tells you which wall the key is behind isn't one.
+ * **It names the gesture now, at Bradley's request** — "try hovering over
+ * things". Which things is still unsaid, so the door gives up the kind of key
+ * and not the wall it's behind.
  */
 export default function PlayGate({ children }: { children: React.ReactNode }) {
   const { unlocked } = usePlayMode();
@@ -33,7 +34,17 @@ export default function PlayGate({ children }: { children: React.ReactNode }) {
       <p className="font-sign text-[40px] leading-none tracking-[-0.01em] text-bright sm:text-[52px]">
         Locked
       </p>
-      <p className="t-meta">Complete the hidden easter egg first.</p>
+      {/*
+        Wrapped so the hint sits tight under the line it qualifies: the column
+        is `gap-3`, which is the right distance from "Locked" and far too much
+        between a sentence and its own parenthetical.
+      */}
+      <div>
+        <p className="t-meta">Complete the hidden easter egg first.</p>
+        <p className="mt-1 text-[13px] text-muted/70">
+          (Hint: try hovering over things)
+        </p>
+      </div>
     </div>
   );
 }
