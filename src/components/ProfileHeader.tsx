@@ -1,8 +1,10 @@
 import Image from "next/image";
 import AvatarPrism from "@/components/AvatarPrism";
+import { renderBioLine } from "@/components/BioLine";
 import HeaderActions from "@/components/HeaderActions";
 import HoverNote from "@/components/HoverNote";
 import NameHistory from "@/components/NameHistory";
+import { SimpleToggle } from "@/components/ViewMode";
 import type { GitHubStats } from "@/lib/github";
 import {
   aliases,
@@ -12,7 +14,6 @@ import {
   privacyScreen,
   profileLevel,
   steamProfileUrl,
-  type BioLine,
 } from "@/lib/profile-data";
 
 /**
@@ -99,43 +100,6 @@ function DvdLogo() {
         VIDEO
       </text>
     </svg>
-  );
-}
-
-/**
- * Splits a bio line on its `linkText` and wraps that piece in an anchor,
- * leaving the rest as plain text. Splitting at render keeps the sentence one
- * editable string in `profile-data` rather than three fragments.
- *
- * **`line.className` colours the link, not the line.** The org colours were on
- * the whole sentence once and then taken off entirely when Bradley wanted the
- * bio white; this is the third position and the useful one — the sentence
- * stays white and the org name carries its own colour, so the colour marks
- * exactly the word it belongs to instead of tinting a line of unrelated text.
- *
- * The underline stays. `decoration-current` means it takes the org colour
- * automatically, so it still reads as a link without needing link-blue.
- */
-function renderBioLine(line: BioLine) {
-  if (!line.linkText || !line.href) return line.text;
-  const at = line.text.indexOf(line.linkText);
-  if (at === -1) return line.text;
-
-  return (
-    <>
-      {line.text.slice(0, at)}
-      <a
-        href={line.href}
-        target="_blank"
-        rel="noreferrer"
-        className={`font-semibold underline decoration-current/40 underline-offset-2 transition hover:decoration-current ${
-          line.className ?? ""
-        }`}
-      >
-        {line.linkText}
-      </a>
-      {line.text.slice(at + line.linkText.length)}
-    </>
   );
 }
 
@@ -457,20 +421,43 @@ export default function ProfileHeader({ stats }: ProfileHeaderProps) {
             left as an inline box it would sit on a text baseline and add
             descender space under a row that has no text in it.
           */}
-          <HoverNote
-            align="left"
-            className="inline-flex"
-            note="this is my actual Steam account level"
-          >
-            <span className="flex items-start gap-[6px]">
-              <span className="-translate-y-[1px] text-[27px] font-light leading-none text-ink">
-                Level
+          {/*
+            The Level ring and the view switch share a row, which is where
+            Bradley asked for the switch — "probably in the top right, next to
+            the level 26 thingy".
+
+            `items-center` on this row and nothing inside the Level block:
+            every number in it is measured against the reference (see above),
+            so the switch is positioned around it rather than with it. The row
+            is the ring's own 30px tall, so the ring doesn't move and the
+            switch centres against it.
+          */}
+          <div className="flex items-center justify-between gap-3">
+            <HoverNote
+              align="left"
+              className="inline-flex"
+              note="this is my actual Steam account level"
+            >
+              <span className="flex items-start gap-[6px]">
+                <span className="-translate-y-[1px] text-[27px] font-light leading-none text-ink">
+                  Level
+                </span>
+                <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-accent text-[16px] font-light text-bright">
+                  {profileLevel}
+                </span>
               </span>
-              <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-accent text-[16px] font-light text-bright">
-                {profileLevel}
-              </span>
-            </span>
-          </HoverNote>
+            </HoverNote>
+
+            {/*
+              Gone while the cover is up, for the same reason the Message /
+              More row below is: the simplistic view renders the profile's
+              content in a different shape, so a live switch here would be a
+              door straight through the hoarding. `page.tsx` doesn't mount the
+              switch at all in that case; this keeps the control out of the
+              header even if it ever does.
+            */}
+            {!privacyScreen && <SimpleToggle />}
+          </div>
 
           {/*
             Two words, italicised — the note is a qualifier on the number

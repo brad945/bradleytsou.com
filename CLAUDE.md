@@ -653,6 +653,17 @@ class would stop emitting.
   was tried and couldn't hold: covering pixels doesn't disable a document.
 - `src/components/SocialIcons.tsx` — the Links row marks, drawn as paths
   rather than pulled from an icon package.
+- `ViewMode.tsx` + `ProfileView.tsx` + `SimpleProfile.tsx` — **simplistic
+  mode**, the switch in the header's Level row. It swaps the whole home page
+  for a photo, a name, `aboutText` and a plain `roles` list, in the register of
+  fujia09.github.io and kabir.sh. **Every word on it is already his** — the
+  first-person work prose both references have is Bradley's to write, not this
+  site's to derive from `roles`. Unpersisted React state, because the server
+  can't read `localStorage` and persisting it would paint the dense page
+  first; both trees are built server-side and `ProfileView` mounts one, since
+  `display: none` would leave Exy and the prism's rAF loop running over it.
+  No switch at all while `privacyScreen` is on — it would be a door past the
+  cover.
 - `src/app/play/page.tsx` — `/play`, deliberately near-empty, and **locked
   behind the Tech Stack easter egg** (see below). It exists so
   the nav's Play item can be a real link. It fetches the snapshot for one

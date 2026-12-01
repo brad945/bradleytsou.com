@@ -4,9 +4,12 @@ import BoardedUp from "@/components/BoardedUp";
 import Experience from "@/components/Experience";
 import FavoriteGame from "@/components/FavoriteGame";
 import ProfileHeader from "@/components/ProfileHeader";
+import ProfileView from "@/components/ProfileView";
+import SimpleProfile from "@/components/SimpleProfile";
 import SiteNav from "@/components/SiteNav";
 import Sidebar from "@/components/Sidebar";
 import Comments from "@/components/Comments";
+import { ViewModeProvider } from "@/components/ViewMode";
 
 // Parked, and swapped for Comments. Everything works — the route, the store,
 // the flying emoji — it's just not what's wanted on the page right now.
@@ -85,32 +88,13 @@ export default async function Home() {
     getRecentTracks(),
   ]);
 
-  return (
+  /*
+   * The profile page itself, as a value: it is rendered either on its own
+   * (cover up) or as one branch of the view switch (cover down), and
+   * naming it keeps those two from being two copies of the same tree.
+   */
+  const steam = (
     <>
-      {/*
-        Structured data: `ProfilePage` wrapping a `Person`, so a search engine
-        can resolve "Bradley Tsou" as an entity and attach the GitHub,
-        LinkedIn, Devpost and Steam accounts to the same one. Every field is
-        derived from `profile-data` — see `lib/seo.ts`, which is also why
-        there is nothing to keep in sync here.
-
-        **Only when the cover is down.** With `privacyScreen` on, the grid
-        below is replaced by a hoarding, and telling a crawler this is a
-        profile page would be describing content the page isn't serving. It
-        is the same call the DevEval block and Reactions make: say nothing
-        rather than claim something.
-
-        `<script>` in the body rather than the head on purpose — JSON-LD is
-        valid in either, and this is the one page that has it, so it belongs
-        with the page rather than in a layout that renders on all three.
-      */}
-      {!privacyScreen && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdScript(profileJsonLd()) }}
-        />
-      )}
-
       <SiteNav stats={snapshot.stats} />
 
       {/*
@@ -191,6 +175,56 @@ export default async function Home() {
             not just the centred block. */}
         <Exy />
       </main>
+    </>
+  );
+
+  return (
+    <>
+      {/*
+        Structured data: `ProfilePage` wrapping a `Person`, so a search engine
+        can resolve "Bradley Tsou" as an entity and attach the GitHub,
+        LinkedIn, Devpost and Steam accounts to the same one. Every field is
+        derived from `profile-data` — see `lib/seo.ts`, which is also why
+        there is nothing to keep in sync here.
+
+        **Only when the cover is down.** With `privacyScreen` on, the grid
+        below is replaced by a hoarding, and telling a crawler this is a
+        profile page would be describing content the page isn't serving. It
+        is the same call the DevEval block and Reactions make: say nothing
+        rather than claim something.
+
+        `<script>` in the body rather than the head on purpose — JSON-LD is
+        valid in either, and this is the one page that has it, so it belongs
+        with the page rather than in a layout that renders on all three.
+      */}
+      {!privacyScreen && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(profileJsonLd()) }}
+        />
+      )}
+
+      {/*
+        Two home pages, one route.
+
+        The dense profile is the real one and the default; "simplistic mode"
+        swaps it for a photo, a name and a paragraph — see `SimpleProfile`.
+        Both trees are built here on the server and `ProfileView` mounts one,
+        so the switch costs a client boundary and no duplicated markup.
+
+        **The cover wins.** With `privacyScreen` on there is no switch at all,
+        because the simplistic view renders the same content in a different
+        shape and would otherwise be a way straight past the hoarding — the
+        same mistake as covering the grid with an overlay instead of replacing
+        it. `ProfileHeader` drops the control for the same reason.
+      */}
+      {privacyScreen ? (
+        steam
+      ) : (
+        <ViewModeProvider>
+          <ProfileView steam={steam} simple={<SimpleProfile />} />
+        </ViewModeProvider>
+      )}
     </>
   );
 }
