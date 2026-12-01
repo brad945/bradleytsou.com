@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import NavMark from "@/components/NavMark";
+import { SimpleToggle } from "@/components/ViewMode";
 import type { GitHubStats } from "@/lib/github";
 import { accountBalance, profile } from "@/lib/profile-data";
 import HoverNote from "@/components/HoverNote";
@@ -169,6 +170,14 @@ export default function SiteNav({ stats }: { stats: GitHubStats | null }) {
             </li>
           ))}
         </ul>
+
+        {/*
+          The view switch, between the items and the user block, which is
+          where Bradley asked for it. It renders nothing on `/about` and
+          `/play` — the nav is on those too and they have no second view, so
+          `SimpleToggle` returns null outside a `ViewModeProvider`.
+        */}
+        <SimpleToggle />
 
         {stats && (
           /*

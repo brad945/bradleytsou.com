@@ -520,6 +520,10 @@ export interface Award {
  * only one with no year, because he didn't give one and this file doesn't
  * guess.
  *
+ * One em dash per row, and it's the one the renderer puts between `name`
+ * and `detail` — keep dashes out of the fields themselves or a row ends up
+ * with two and parses as three clauses.
+ *
  * That duplication is the thing to watch: edit a placement in `projects` and
  * this list will not follow. It is hand-kept on purpose — an awards list is a
  * different claim from a project list and shouldn't be derived from one — but
@@ -528,12 +532,12 @@ export interface Award {
 export const awards: Award[] = [
   {
     name: "1st place, Cal Hacks 12.0",
-    detail: "Bright Data track — Guardian, out of 700 projects",
+    detail: "Guardian, Bright Data track, out of 700 projects",
     year: "2025",
     href: "https://devpost.com/software/guardian-ai-powered-fraud-prevention-for-your-money",
   },
   {
-    name: "Hackathon winner — T-ETHER",
+    name: "Hackathon winner, T-ETHER",
     detail:
       "Invited to present at TwelveLabs' Multimodal AI series, out of 35 groups",
     year: "2026",
@@ -550,7 +554,7 @@ export const awards: Award[] = [
   },
   {
     name: "Tutor of the Month, three times",
-    detail: "BRI Youth — 175+ hours logged",
+    detail: "BRI Youth, 175+ hours logged",
     year: "2020 – 2024",
   },
 ];

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import LoveReel from "@/components/LoveReel";
 import { simpleBio, type BioSegment } from "@/lib/about-data";
+import { SimpleToggle } from "@/components/ViewMode";
 import { awards, profile, roles, socials } from "@/lib/profile-data";
 
 /**
@@ -44,6 +45,12 @@ import { awards, profile, roles, socials } from "@/lib/profile-data";
  * would just look like a mistake.
  */
 
+/**
+ * Distance from the column's padding edge to the switch's right edge, so this
+ * page puts it where `SiteNav` does. See the row that uses it.
+ */
+const NAV_SLOT_RIGHT = 118.8;
+
 /** One run of prose, with its links rendered in place. See `BioSegment`. */
 function Paragraph({ segments }: { segments: BioSegment[] }) {
   return (
@@ -84,7 +91,36 @@ export default function SimpleProfile() {
 
   return (
     <div className="min-h-screen bg-base">
-      <div className="mx-auto w-full max-w-[48rem] px-6 pb-24 pt-16 sm:pt-20">
+      {/*
+        The switch's row, and it is the nav's row with everything else taken
+        out of it.
+
+        Bradley wanted the switch docked in the header "between the 5 pages
+        and the github fprofile button" and landing in the same place in both
+        views. On the dense page that slot is a flex child of `SiteNav`; this
+        page has no nav, so it reproduces the geometry instead: the same
+        `mx-auto max-w-profile px-4` column and the same `h-[104px]` bar, with
+        the switch pushed in from the right by exactly what the user block
+        and the row's gap occupy there.
+
+        `NAV_SLOT_RIGHT` is measured rather than derived, because deriving it
+        would mean rendering an invisible copy of the nav's user block here —
+        duplicated markup that could drift in its own way. Measured at 1920,
+        1440 and 1100, the nav puts the switch's right edge 134.8px from the
+        column's edge at every width: the 90.8px user block, the row's 28px
+        `gap-x-7`, and the column's own 16px padding. The 16 is the `px-4`
+        below, so this is the other 118.8.
+
+        **Re-measure it if the handle, the balance, the nav avatar's size or
+        the row's gap changes** — those four are what the number is made of.
+      */}
+      <div className="mx-auto flex h-[104px] max-w-profile items-center justify-end px-4">
+        <div style={{ marginRight: NAV_SLOT_RIGHT }}>
+          <SimpleToggle />
+        </div>
+      </div>
+
+      <div className="mx-auto w-full max-w-[48rem] px-6 pb-24 pt-2">
         {/*
           Picture left, text right, at his request — and stacked below `sm`,
           where a 160px photo beside a paragraph leaves the paragraph about

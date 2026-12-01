@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { SimpleToggle, useViewMode } from "@/components/ViewMode";
+import { useViewMode } from "@/components/ViewMode";
 
 /**
  * Picks which home page is on screen. Both trees are rendered on the server
@@ -35,14 +35,10 @@ export default function ProfileView({
   const { simple: on } = useViewMode();
 
   /*
-   * The switch is a sibling of the views, not a part of either, which is what
-   * makes "the same position" true rather than maintained: there is one of
-   * it, it never unmounts, and nothing about either layout can move it.
+   * The switch is no longer mounted here. It sits in the nav's own row on
+   * the dense page and in a row matching it on the simplistic one, because
+   * Bradley wanted it in the header rather than floating over the page. Each
+   * view renders it; `ViewModeProvider` above this is what they share.
    */
-  return (
-    <>
-      {on ? simple : steam}
-      <SimpleToggle />
-    </>
-  );
+  return <>{on ? simple : steam}</>;
 }

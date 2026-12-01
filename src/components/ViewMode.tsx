@@ -36,6 +36,16 @@ import {
 const ViewModeContext = createContext<{
   simple: boolean;
   toggle: () => void;
+  /**
+   * Whether a provider is actually above this. False in the default value, so
+   * `SimpleToggle` can render nothing outside one.
+   *
+   * It needs this because the switch now lives in `SiteNav`, and the nav is
+   * on `/about` and `/play` too — routes with no second view to switch to.
+   * Without the flag they would each get a control that reads as live and
+   * does nothing.
+   */
+  present: boolean;
 }>({
   /*
    * The profile, and a no-op, for anything rendered outside the provider: the
@@ -45,12 +55,16 @@ const ViewModeContext = createContext<{
    */
   simple: false,
   toggle: () => {},
+  present: false,
 });
 
 export function ViewModeProvider({ children }: { children: ReactNode }) {
   const [simple, setSimple] = useState(false);
   const toggle = useCallback(() => setSimple((on) => !on), []);
-  const value = useMemo(() => ({ simple, toggle }), [simple, toggle]);
+  const value = useMemo(
+    () => ({ simple, toggle, present: true }),
+    [simple, toggle],
+  );
 
   return (
     <ViewModeContext.Provider value={value}>
@@ -81,75 +95,63 @@ export function useViewMode() {
  * the pressed/unpressed pair is exactly the semantics on offer.
  */
 export function SimpleToggle() {
-  const { simple, toggle } = useViewMode();
+  const { simple, toggle, present } = useViewMode();
+
+  /* No provider above us — see `present`. The nav renders on routes that
+     have no simplistic view, and a switch there would be a dead control. */
+  if (!present) return null;
 
   return (
     /*
-      **Right edge of the header's column, not the viewport's** — "put the
-      mode toggle on the right of the header not all the way on the right".
-      Pinned out at `right-5` it sat in the black surround, detached from
-      everything.
-
-      The band is the site's own column geometry: `mx-auto max-w-profile px-4`
-      is exactly what `SiteNav` gives its contents, so the switch lands on the
-      same right edge as the nav's login cluster and the profile header below
-      it. `inset-x-0` plus the reserved scrollbar gutter in `globals.css`
-      makes that edge the same pixel in both views — which is the other half
-      of the ask, and the reason this is one element outside both trees
-      rather than one per view.
-
-      `top-[140px]` clears the 104px nav and lands level with the Level ring,
-      so in the dense view it reads as part of that row. The simplistic page
-      has no nav, but the position is identical by construction.
-
-      The band is `pointer-events-none` and only the button takes them back:
-      it spans the full width, and a transparent strip across the page would
-      otherwise eat every click in the nav and the top of the column.
+      **In the flow, not floating.** Bradley: "i told u literlaly just put iti
+      in the header between the 5 pages and the github fprofile button". It
+      was `position: fixed` for two rounds, which is what made it read as
+      something hovering over the page rather than part of it. It is a flex
+      child of the nav now, sat between the items list and the user block,
+      and the simplistic page reproduces that row's geometry so the switch
+      lands on the same pixel in both — see `SimpleProfile`.
     */
-    <div className="pointer-events-none fixed inset-x-0 top-[140px] z-50">
-      <div className="mx-auto flex max-w-profile justify-end px-4">
-        <button
-          type="button"
-          onClick={toggle}
-          aria-pressed={simple}
-          className="group/sw pointer-events-auto inline-flex shrink-0 items-center gap-3 rounded-full bg-chrome/95 py-2 pl-4 pr-[11px] shadow-[0_1px_12px_rgba(0,0,0,0.45)] ring-1 ring-line/70 backdrop-blur-sm transition-[box-shadow,background-color] hover:bg-chrome hover:ring-line"
-        >
-          {/*
-            One label in both states, with the colour carrying which one it
-            is — a control whose *words* change is a button, and this is a
-            switch.
-          */}
-          <span
-            className={`whitespace-nowrap text-[14px] leading-none transition-colors ${
-              simple ? "text-bright" : "text-muted group-hover/sw:text-copy"
-            }`}
-          >
-            simplistic mode
-          </span>
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={simple}
+      className="group/sw inline-flex shrink-0 items-center gap-2.5 rounded-full bg-ink/[0.07] py-[7px] pl-3.5 pr-[9px] ring-1 ring-line/60 transition-colors hover:bg-ink/[0.12] hover:ring-line"
+    >
+      {/*
+        One label in both states, with the colour carrying which one it is —
+        a control whose *words* change is a button, and this is a switch.
+        12px uppercase to sit with `NAV_LINK`, which is the row it's in.
+      */}
+      <span
+        className={`whitespace-nowrap text-[12px] uppercase tracking-[0.08em] transition-colors ${
+          simple ? "text-bright" : "text-copy/70 group-hover/sw:text-copy"
+        }`}
+      >
+        simple
+      </span>
 
-          {/*
-            40x22 track, 16px knob, 3px inset, so the knob travels 18px.
+      {/*
+        34x18 track, 13px knob, 2.5px inset, so the knob travels 16px.
+        Smaller than the floating version was — it shares a 104px bar with
+        12px nav items now, and the old 40x22 made it the loudest thing in it.
 
-            **No border on the track and the knob moves on `transform`.** The
-            first pass had both, and both are why it read as hand-made: a ring
-            inside a ring at this size is two hairlines fighting, and
-            animating `left` moves a box by relayout, which made the travel
-            look stepped against the colour fade beside it.
-          */}
-          <span
-            className={`relative h-[22px] w-[40px] shrink-0 rounded-full transition-colors duration-200 ${
-              simple ? "bg-link" : "bg-ink/20 group-hover/sw:bg-ink/25"
-            }`}
-            aria-hidden
-          >
-            <span
-              className={`absolute left-[3px] top-[3px] h-[16px] w-[16px] rounded-full bg-bright shadow-[0_1px_2px_rgba(0,0,0,0.5)] transition-transform duration-200 ease-out ${
-                simple ? "translate-x-[18px]" : "translate-x-0"
-              }`}
-            />
-          </span>
-        </button>
-      </div>
-    </div>
+        **No border on the track and the knob moves on `transform`.** A ring
+        inside a ring at this size is two hairlines fighting, and animating
+        `left` moves a box by relayout, which made the travel look stepped
+        against the colour fading beside it.
+      */}
+      <span
+        className={`relative h-[18px] w-[34px] shrink-0 rounded-full transition-colors duration-200 ${
+          simple ? "bg-link" : "bg-ink/20 group-hover/sw:bg-ink/25"
+        }`}
+        aria-hidden
+      >
+        <span
+          className={`absolute left-[2.5px] top-[2.5px] h-[13px] w-[13px] rounded-full bg-bright shadow-[0_1px_2px_rgba(0,0,0,0.5)] transition-transform duration-200 ease-out ${
+            simple ? "translate-x-[16px]" : "translate-x-0"
+          }`}
+        />
+      </span>
+    </button>
   );
 }
