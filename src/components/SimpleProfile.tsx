@@ -121,12 +121,12 @@ export default function SimpleProfile() {
               `currentFocus` still drive the dense header, so nothing was
               lost, only moved.
             */}
-            <p className="mt-3 flex items-center gap-2.5 text-[22px] font-light text-bright">
+            <p className="mt-5 flex items-center gap-2.5 text-[22px] font-light text-bright">
               <span>i love</span>
               <LoveReel />
             </p>
 
-            <div className="mt-5">
+            <div className="mt-6">
               {simpleBio.map((segments, i) => (
                 <Paragraph key={i} segments={segments} />
               ))}
