@@ -106,12 +106,13 @@ export type BioSegment = string | { text: string; href: string };
  * two or three first-person sentences with the orgs linked inside them, and
  * that is what this is.
  *
- * **TODO(bradley): this is a draft, and the last paragraph is a blank for
- * you.** He asked for one to be written with "placeholders for me to tweak
- * for added personality", so the facts here are transcribed off `roles` and
- * nothing else is invented — the personality is deliberately left as a slot
- * rather than guessed at. Rewrite any of it; the whole point is that it ends
- * up in his voice rather than in a derived one.
+ * **TODO(bradley): all of it is a draft meant to be rewritten.** He asked
+ * for one written with "placeholders for me to tweak for added personality",
+ * so the first two paragraphs are transcribed off `roles` with nothing
+ * invented, and the third is a real attempt at the personal close both
+ * references end on — with its own comment marking, clause by clause, which
+ * bits are facts and which are mine to replace. Rewrite any of it; the whole
+ * point is that it ends up in his voice rather than in a derived one.
  *
  * Lowercase on purpose, to sit with `aboutText` and the "i love" line above
  * it. Proper nouns keep their capitals.
@@ -140,8 +141,29 @@ export const simpleBio: BioSegment[][] = [
     { text: "BRI Youth", href: "https://briyouth.wixsite.com/briyouth" },
     ".",
   ],
+  /*
+   * **TODO(bradley): this paragraph is the one to rewrite.** It is a real
+   * draft rather than a blank, because a blank wasn't what he asked for — but
+   * it is the only run here with anything invented in it, so here is exactly
+   * what is what:
+   *
+   * Grounded, and checkable on this site:
+   *   - CS2 and Valorant are his games (`favoriteGame`, and the brief).
+   *   - Violin and piano, and teaching them, are in the BRI Youth role —
+   *     transcribed from LinkedIn, so they're his.
+   *   - Exy is a real dog and really is on the profile page.
+   *
+   * Invented, and the parts to replace with something true:
+   *   - "still play most days" — a guess at how often.
+   *   - "i read more than i finish" — he has a shelf in `books`; whether he
+   *     finishes them is not recorded anywhere.
+   *
+   * Note what it deliberately doesn't draw on: `inventory` in this file is
+   * marked all-placeholder except Exy, so the boba and the built desktop and
+   * the knife are not facts yet and have no business in a sentence about him.
+   */
   [
-    "[ your turn — a sentence or two on what you're actually into: what you'd talk about for an hour, what you're building for fun, what you're bad at and doing anyway ]",
+    "outside of that it's mostly CS2 and Valorant, and violin and piano — i taught both for years and still play most days. i read more than i finish. the dog wandering around the other version of this page is real; his name is Exy, and clicking his tail is the entire point of him.",
   ],
 ];
 
