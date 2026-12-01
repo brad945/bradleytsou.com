@@ -80,24 +80,7 @@ export function useViewMode() {
  * changes what the page is, and the label stays the same in both states, so
  * the pressed/unpressed pair is exactly the semantics on offer.
  */
-export function SimpleToggle({
-  className = "",
-  fixed = false,
-}: {
-  className?: string;
-  /**
-   * Pin to the viewport's top right instead of sitting in the flow.
-   *
-   * The simplistic page uses this, at Bradley's request that the switch
-   * "stay in the same place across screens" — in the centred column it slid
-   * inward on a narrow window and outward on a wide one. The dense page
-   * doesn't: its top right is the nav's own `brad945 / $0.21 / avatar`
-   * cluster, so a pinned switch would land on top of it at any width where
-   * the nav fills the bar. There it stays on the Level row, which is where
-   * he asked for it and the one spot in that header that can hold it.
-   */
-  fixed?: boolean;
-}) {
+export function SimpleToggle() {
   const { simple, toggle } = useViewMode();
 
   return (
@@ -105,11 +88,38 @@ export function SimpleToggle({
       type="button"
       onClick={toggle}
       aria-pressed={simple}
-      className={`inline-flex shrink-0 items-center gap-2.5 text-[15px] transition-colors ${
-        fixed
-          ? "fixed right-5 top-5 z-20 text-bright/70 hover:text-bright"
+      /*
+        **Pinned to the viewport, and rendered once for both views** — see
+        `ProfileView`, which is the only thing that mounts it. Bradley asked
+        for it to "just be the same position of wherever it is consistently",
+        and sitting in each view's own layout could only ever approximate
+        that: in the dense header it rode the Level row, which moves to a
+        different part of the grid below `lg`, and in the simple column it
+        tracked the centred block, sliding in on a narrow window and out on a
+        wide one. One element outside both trees is the same position by
+        construction rather than by arithmetic that has to be re-checked.
+
+        `z-50` clears everything on either page (the highest else is one
+        `z-[60]` and nothing on this route uses it). It would paint above the
+        nav anyway — the nav isn't positioned — but the sidebar menus and
+        Exy's own layer are, and this has to stay clickable over them.
+
+        **The chip is what makes one fixed position survivable.** Above about
+        1280 the switch sits in the dark surround right of the nav's own
+        column and touches nothing; below that it lands on the nav's
+        `brad945 / $0.21` cluster, and at phone width on the nav items
+        themselves. Transparent, that was two strings of text printed over
+        each other and neither legible — measured at 390, "simplistic mode"
+        straight through "ABOUT". Opaque, it covers instead of colliding,
+        which is the version of overlapping that can actually be read.
+        `bg-chrome` is the nav's own fill, so where it lands on the bar it
+        reads as part of it rather than as something dropped on top.
+      */
+      className={`fixed right-5 top-5 z-50 inline-flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-chrome px-3.5 py-2 text-[15px] transition-colors ${
+        simple
+          ? "text-bright/70 hover:text-bright"
           : "text-muted hover:text-copy"
-      } ${className}`}
+      }`}
     >
       <span className="whitespace-nowrap">simplistic mode</span>
       {/*

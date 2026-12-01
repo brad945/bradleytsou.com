@@ -656,9 +656,12 @@ class would stop emitting.
 - `ViewMode.tsx` + `ProfileView.tsx` + `SimpleProfile.tsx` + `LoveReel.tsx` —
   **simplistic mode**, in the register of fujia09.github.io and kabir.sh:
   photo left, text right, all white, org links folded into the prose. The
-  switch is pinned to the viewport there (it has to sit still across widths)
-  and on the Level row in the dense header, which is the one spot that can
-  hold it — the top right there is the nav's own cluster.
+  switch is **one element, mounted by `ProfileView` outside both trees** and
+  pinned at `top-5 right-5` — the same position by construction, which is
+  what Bradley asked for after it rode the Level row in one view and the
+  centred column in the other. It's an opaque chip because below ~1280 it
+  lands on the nav; at phone width it covers the About and Play items, which
+  is the known cost of one fixed position.
   **`simpleBio` in `about-data` is a TODO(bradley) draft with a blank
   paragraph**, written because he asked for one after the first pass refused
   to derive first-person prose from `roles` at all; its facts come off

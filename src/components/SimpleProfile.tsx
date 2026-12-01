@@ -1,6 +1,5 @@
 import Image from "next/image";
 import LoveReel from "@/components/LoveReel";
-import { SimpleToggle } from "@/components/ViewMode";
 import { simpleBio, type BioSegment } from "@/lib/about-data";
 import { profile, roles, socials } from "@/lib/profile-data";
 
@@ -85,14 +84,6 @@ export default function SimpleProfile() {
 
   return (
     <div className="min-h-screen bg-base">
-      {/*
-        Pinned to the viewport rather than sat in the column, at his request
-        that it "stay in the same place across screens". In the column it
-        tracked the centred block, so it slid inward on a narrow window and
-        outward on a wide one.
-      */}
-      <SimpleToggle fixed />
-
       <div className="mx-auto w-full max-w-[48rem] px-6 pb-24 pt-16 sm:pt-20">
         {/*
           Picture left, text right, at his request — and stacked below `sm`,

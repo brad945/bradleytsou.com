@@ -4,7 +4,6 @@ import { renderBioLine } from "@/components/BioLine";
 import HeaderActions from "@/components/HeaderActions";
 import HoverNote from "@/components/HoverNote";
 import NameHistory from "@/components/NameHistory";
-import { SimpleToggle } from "@/components/ViewMode";
 import type { GitHubStats } from "@/lib/github";
 import {
   aliases,
@@ -421,43 +420,20 @@ export default function ProfileHeader({ stats }: ProfileHeaderProps) {
             left as an inline box it would sit on a text baseline and add
             descender space under a row that has no text in it.
           */}
-          {/*
-            The Level ring and the view switch share a row, which is where
-            Bradley asked for the switch — "probably in the top right, next to
-            the level 26 thingy".
-
-            `items-center` on this row and nothing inside the Level block:
-            every number in it is measured against the reference (see above),
-            so the switch is positioned around it rather than with it. The row
-            is the ring's own 30px tall, so the ring doesn't move and the
-            switch centres against it.
-          */}
-          <div className="flex items-center justify-between gap-3">
-            <HoverNote
-              align="left"
-              className="inline-flex"
-              note="this is my actual Steam account level"
-            >
-              <span className="flex items-start gap-[6px]">
-                <span className="-translate-y-[1px] text-[27px] font-light leading-none text-ink">
-                  Level
-                </span>
-                <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-accent text-[16px] font-light text-bright">
-                  {profileLevel}
-                </span>
+          <HoverNote
+            align="left"
+            className="inline-flex"
+            note="this is my actual Steam account level"
+          >
+            <span className="flex items-start gap-[6px]">
+              <span className="-translate-y-[1px] text-[27px] font-light leading-none text-ink">
+                Level
               </span>
-            </HoverNote>
-
-            {/*
-              Gone while the cover is up, for the same reason the Message /
-              More row below is: the simplistic view renders the profile's
-              content in a different shape, so a live switch here would be a
-              door straight through the hoarding. `page.tsx` doesn't mount the
-              switch at all in that case; this keeps the control out of the
-              header even if it ever does.
-            */}
-            {!privacyScreen && <SimpleToggle />}
-          </div>
+              <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-accent text-[16px] font-light text-bright">
+                {profileLevel}
+              </span>
+            </span>
+          </HoverNote>
 
           {/*
             Two words, italicised — the note is a qualifier on the number

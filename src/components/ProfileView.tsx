@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useViewMode } from "@/components/ViewMode";
+import { SimpleToggle, useViewMode } from "@/components/ViewMode";
 
 /**
  * Picks which home page is on screen. Both trees are rendered on the server
@@ -34,5 +34,15 @@ export default function ProfileView({
 }) {
   const { simple: on } = useViewMode();
 
-  return <>{on ? simple : steam}</>;
+  /*
+   * The switch is a sibling of the views, not a part of either, which is what
+   * makes "the same position" true rather than maintained: there is one of
+   * it, it never unmounts, and nothing about either layout can move it.
+   */
+  return (
+    <>
+      {on ? simple : steam}
+      <SimpleToggle />
+    </>
+  );
 }
