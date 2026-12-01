@@ -50,6 +50,101 @@ export const aboutText: string[] = [
   "hi im bradley. i love learning, struggling, failing, practicing, ideating, and also doing nothing. i love to make things, break things, eat things, model things, cook things, play things, lift things, watch/binge things, read things, draw things, write things, try new things, contemplate things, and listen to things.",
 ];
 
+/**
+ * The things in `aboutText`, as items, for the reel on the simplistic home
+ * page — "i love ⟨spin⟩".
+ *
+ * **These are his, not a new list.** Every one is lifted out of the sentence
+ * above, which is why the two have to move together: add something to
+ * `aboutText` and it belongs here, and vice versa. The one change made on the
+ * way across is grammatical — he writes that list in two forms ("i love
+ * learning…" and "i love to make things…"), and a single frame can only take
+ * one, so the infinitives are gerunds here. No item was added, dropped or
+ * reworded beyond that.
+ *
+ * Order is his too. The reel lands on a random one, so it reads as a shuffle
+ * rather than a list, but the first is what renders before anyone touches it
+ * and on the server — so it has to be deterministic, and it's the first thing
+ * he wrote.
+ */
+export const loves: string[] = [
+  "learning",
+  "struggling",
+  "failing",
+  "practicing",
+  "ideating",
+  "doing nothing",
+  "making things",
+  "breaking things",
+  "eating things",
+  "modeling things",
+  "cooking things",
+  "playing things",
+  "lifting things",
+  "watching/bingeing things",
+  "reading things",
+  "drawing things",
+  "writing things",
+  "trying new things",
+  "contemplating things",
+  "listening to things",
+];
+
+/**
+ * A run of prose with links in it. A plain string is text; an object is a
+ * link.
+ *
+ * `BioLine` in `profile-data` already does this for the header, and it can't
+ * be reused: it splits *one* line on *one* substring, which is right for
+ * "Founding Engineer @ DevEval" and useless for a paragraph naming four orgs.
+ */
+export type BioSegment = string | { text: string; href: string };
+
+/**
+ * The paragraph on the simplistic home page, in the register of the two sites
+ * Bradley sent — fujia09.github.io and kabir.sh. Both fold a work history into
+ * two or three first-person sentences with the orgs linked inside them, and
+ * that is what this is.
+ *
+ * **TODO(bradley): this is a draft, and the last paragraph is a blank for
+ * you.** He asked for one to be written with "placeholders for me to tweak
+ * for added personality", so the facts here are transcribed off `roles` and
+ * nothing else is invented — the personality is deliberately left as a slot
+ * rather than guessed at. Rewrite any of it; the whole point is that it ends
+ * up in his voice rather than in a derived one.
+ *
+ * Lowercase on purpose, to sit with `aboutText` and the "i love" line above
+ * it. Proper nouns keep their capitals.
+ *
+ * The hrefs are written out rather than looked up from `roles` by org name.
+ * That is a deliberate duplication: this is hand-written copy that someone
+ * edits as prose, and a lookup would mean knowing the indirection before
+ * changing a sentence. If an org's URL changes, it changes in both places.
+ */
+export const simpleBio: BioSegment[][] = [
+  [
+    "hi, i'm bradley. i study Applied Math + CS at ",
+    { text: "UC Berkeley", href: "https://www.berkeley.edu" },
+    ". right now i'm a founding engineer at ",
+    { text: "DevEval", href: "https://deveval.com" },
+    ", building evidence-first technical interviews for AI-era hiring, and an industry developer at ",
+    { text: "Web Development at Berkeley", href: "https://webatberkeley.org" },
+    ".",
+  ],
+  [
+    "before that i worked on portal cybersecurity and IT operations at ",
+    { text: "MedImpact", href: "https://www.medimpact.com" },
+    ", and modeled dining-hall waste against behavioral-economics theory at ",
+    { text: "UCSB", href: "https://www.ucsb.edu" },
+    ". further back i built website UI for local startups and taught math, violin and piano at ",
+    { text: "BRI Youth", href: "https://briyouth.wixsite.com/briyouth" },
+    ".",
+  ],
+  [
+    "[ your turn — a sentence or two on what you're actually into: what you'd talk about for an hour, what you're building for fun, what you're bad at and doing anyway ]",
+  ],
+];
+
 /* -------------------------------------------------------------------------
  * Reviews
  * ---------------------------------------------------------------------- */

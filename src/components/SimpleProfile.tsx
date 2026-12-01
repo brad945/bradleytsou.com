@@ -1,69 +1,77 @@
 import Image from "next/image";
-import { renderBioLine } from "@/components/BioLine";
+import LoveReel from "@/components/LoveReel";
 import { SimpleToggle } from "@/components/ViewMode";
-import { aboutText } from "@/lib/about-data";
+import { simpleBio, type BioSegment } from "@/lib/about-data";
 import { profile, roles, socials } from "@/lib/profile-data";
 
 /**
- * The home page with everything taken off it: a photo, a name, what he does,
- * a row of links, and him talking.
+ * The home page with everything taken off it: a photo, a name, one line he
+ * can spin, a short description, a row of links, and what he's done.
  *
  * Bradley asked for this after fujia09.github.io and kabir.sh — "i like the
- * picture and text desc", "the text desc and simple vibe", and "not doing too
- * much but not bareboens either". Measured against those two: they run ~95 and
- * ~120 words, a small photo above a plain name line, contact as one lowercase
- * row, and two or three short paragraphs. This page is built to that weight.
+ * picture and text desc", "the simple vibe", "not doing too much but not
+ * bareboens either" — and then shaped it over a second pass: picture left and
+ * text right, the org links folded into the prose instead of standing as
+ * three lines under his name, all the text white, and the long "i love…"
+ * sentence turned into a randomizer.
  *
- * ## Every word here is already his
+ * ## Where the words come from
  *
- * Nothing on this page is written for it, which is the one rule that made it
- * buildable. Both reference sites fold their work history into first-person
- * prose with the orgs linked inside the sentences, and that is the single
- * thing this page does *not* copy: turning `roles` into "I'm currently a
- * Founding Engineer at…" would be this site inventing his voice, which is why
- * `/about` sat greyed out for as long as its panels held words he hadn't
- * written.
+ * `simpleBio` is a **draft**, written to be rewritten — its last paragraph is
+ * an explicit blank. That's the one thing here that isn't already his, and it
+ * is deliberate: he asked for one to be drafted "with placeholders for me to
+ * tweak for added personality", after the first pass refused to derive
+ * first-person prose from `roles` at all. The facts in it are transcribed off
+ * `roles`; the personality is left as a slot rather than guessed.
  *
- * So the work half is `profile.tagline` and `profile.currentFocus` verbatim —
- * his own LinkedIn-headline shorthand, and already the same register as
- * kabir.sh's "EECS @ UC Berkeley" — and the personal half is `aboutText`,
- * which is him, lowercase "i" and all. **Don't sentence-case it.** The prose
- * version the references have is his to write; when he does, it replaces the
- * list at the bottom rather than joining it.
+ * The reel's items are `loves`, which is his own `aboutText` sentence taken
+ * apart. See `LoveReel`.
  *
- * ## Why there's a list at the bottom at all
+ * The experience list stays under the description at his request — "it wont
+ * hurt if i have it in my own experience under that". It's `roles` in its
+ * plainest shape, same source as the Experience panel on the dense view, so
+ * the two can't drift.
  *
- * Without one this page would carry *less* about his work than either
- * reference, because theirs spend two or three full sentences on it with
- * Apple, Webflow and BAIR linked inline, and three "@" lines don't match that.
- * The list is `roles` in the plainest shape it has — org, title, dates, in the
- * file's own hand-arranged order — so it restores that weight without
- * narrating anything. Same source as the Experience panel on the dense view,
- * so it can't drift from it.
+ * ## Two things that aren't preference
  *
- * ## The background is opaque on purpose
+ * **The background is opaque.** The layout paints a fixed starfield behind
+ * every page; it reads as the profile's own surround and would read as the
+ * space theme he explicitly didn't want from kabir.sh. `bg-base` covers it,
+ * and the layout's content wrapper is `position: relative`, so this paints
+ * above the fixed layer without needing a z-index.
  *
- * The layout paints a fixed starfield behind every page. It reads as part of
- * the profile's own surround; on a page of plain text it would read as the
- * space theme Bradley explicitly didn't want from kabir.sh ("not so much want
- * the space theme itself"). `bg-base` over the full height covers it, and the
- * content wrapper in the layout is `position: relative`, so this paints above
- * the fixed layer rather than needing a z-index.
- *
- * Nothing here is a `.solid` — no walls, no lift, no hover. The dense page is
- * where the boxes are.
+ * **Nothing here is a `.solid`.** No walls, no lift, no depth. The dense page
+ * is where the boxes are, and a page of plain text with one 3D object on it
+ * would just look like a mistake.
  */
-export default function SimpleProfile() {
-  /*
-   * The same three lines the Steam header shows, from the same place, so the
-   * two views can't disagree about what he does. `taglineLink` is spread in
-   * because the tagline keeps its org link separate — see `BioLine`.
-   */
-  const lines = [
-    { text: profile.tagline, ...profile.taglineLink },
-    ...profile.currentFocus,
-  ];
 
+/** One run of prose, with its links rendered in place. See `BioSegment`. */
+function Paragraph({ segments }: { segments: BioSegment[] }) {
+  return (
+    <p className="mt-4 text-[15px] leading-[1.75] text-bright">
+      {segments.map((segment, i) =>
+        typeof segment === "string" ? (
+          <span key={i}>{segment}</span>
+        ) : (
+          <a
+            key={i}
+            href={segment.href}
+            target="_blank"
+            rel="noreferrer"
+            /* White at rest like everything else on this page, so the
+               underline is what marks it as a link; blue only under the
+               pointer, which is the site's own convention. */
+            className="underline decoration-bright/40 underline-offset-2 transition-colors hover:text-link hover:decoration-link"
+          >
+            {segment.text}
+          </a>
+        ),
+      )}
+    </p>
+  );
+}
+
+export default function SimpleProfile() {
   /*
    * Only the ones that go somewhere. Discord has no `href` yet, and the dense
    * page renders it greyed to show the full set — that reads as a deliberate
@@ -77,117 +85,126 @@ export default function SimpleProfile() {
 
   return (
     <div className="min-h-screen bg-base">
-      <div className="mx-auto w-full max-w-[34rem] px-6 pb-20 pt-6 sm:pt-8">
-        {/* Top right, the one place it is in both views. */}
-        <div className="flex justify-end">
-          <SimpleToggle />
-        </div>
+      {/*
+        Pinned to the viewport rather than sat in the column, at his request
+        that it "stay in the same place across screens". In the column it
+        tracked the centred block, so it slid inward on a narrow window and
+        outward on a wide one.
+      */}
+      <SimpleToggle fixed />
 
+      <div className="mx-auto w-full max-w-[48rem] px-6 pb-24 pt-16 sm:pt-20">
         {/*
-          The same `public/avatar.jpg` the frame holds, square and unadorned —
-          no brushed-metal band, no DVD logo, no prism. A circular crop was the
-          other option and this photo is the argument against it: it's the
-          centred square of the original frame with all three faces in it, and
-          rounding the corners starts eating them.
+          Picture left, text right, at his request — and stacked below `sm`,
+          where a 160px photo beside a paragraph leaves the paragraph about
+          twelve characters wide. `items-start` so the photo sits level with
+          the name rather than centring against a column several times its
+          height.
         */}
-        <Image
-          src="/avatar.jpg"
-          alt={`${profile.name} avatar`}
-          width={160}
-          height={160}
-          className="mt-8 h-40 w-40 rounded-[3px] object-cover"
-        />
+        <div className="flex flex-col gap-7 sm:flex-row sm:items-start">
+          <Image
+            src="/avatar.jpg"
+            alt={`${profile.name} avatar`}
+            width={160}
+            height={160}
+            /*
+              The same `public/avatar.jpg` the frame holds, square and
+              unadorned — no brushed-metal band, no DVD logo, no prism. A
+              circular crop was the other option and this photo is the
+              argument against it: it's the centred square of the original
+              frame with all three faces in it, and rounding the corners
+              starts eating them.
+            */
+            className="h-40 w-40 shrink-0 rounded-[3px] object-cover"
+          />
 
-        <h1 className="mt-5 text-[28px] font-light leading-tight text-bright">
-          {profile.name}
-        </h1>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-[30px] font-light leading-tight text-bright">
+              {profile.name}
+            </h1>
 
-        {/*
-          15px where the dense header runs 20px/500, and wrapping where that
-          one is `whitespace-nowrap`: there the lines are sized against a
-          measured column and held to one line each, here the column is
-          narrower and a long line should wrap rather than overflow.
-        */}
-        <div className="mt-2 space-y-0.5">
-          {lines.map((line) => (
-            <p
-              key={line.text}
-              className="text-[15px] leading-relaxed text-copy"
-            >
-              {renderBioLine(line)}
+            {/*
+              The three "@" lines that used to sit here are gone — he asked
+              for the links baked into the description instead, and they are:
+              every org named below is a link. `profile.tagline` and
+              `currentFocus` still drive the dense header, so nothing was
+              lost, only moved.
+            */}
+            <p className="mt-3 flex items-center gap-2.5 text-[22px] font-light text-bright">
+              <span>i love</span>
+              <LoveReel />
             </p>
-          ))}
-        </div>
 
-        {/*
-          One lowercase row with middle dots, which is how both reference sites
-          present contact. Lowercased at render rather than in `profile-data`,
-          because the labels are shared with the dense page's icon row, where
-          they're `title` text and `aria-label`s.
-        */}
-        <p className="mt-5 text-[14px]">
-          {links.map((social, i) => (
-            <span key={social.label}>
-              {i > 0 && (
-                <span className="px-2 text-line" aria-hidden>
-                  ·
+            <div className="mt-5">
+              {simpleBio.map((segments, i) => (
+                <Paragraph key={i} segments={segments} />
+              ))}
+            </div>
+
+            {/*
+              One lowercase row with middle dots, which is how both reference
+              sites present contact. Lowercased at render rather than in
+              `profile-data`, because the labels are shared with the dense
+              page's icon row, where they're `title` text and `aria-label`s.
+            */}
+            <p className="mt-7 text-[14px]">
+              {links.map((social, i) => (
+                <span key={social.label}>
+                  {i > 0 && (
+                    <span className="px-2 text-bright/30" aria-hidden>
+                      ·
+                    </span>
+                  )}
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-bright underline decoration-bright/40 underline-offset-2 transition-colors hover:text-link hover:decoration-link"
+                  >
+                    {social.label.toLowerCase()}
+                  </a>
                 </span>
-              )}
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                className="steam-link underline decoration-muted/40 underline-offset-2 hover:decoration-link"
-              >
-                {social.label.toLowerCase()}
-              </a>
-            </span>
-          ))}
-        </p>
+              ))}
+            </p>
 
-        {/* His words, verbatim and lowercase. See `aboutText`. */}
-        {aboutText.map((paragraph) => (
-          <p
-            key={paragraph.slice(0, 32)}
-            className="mt-8 text-[15px] leading-[1.7] text-copy"
-          >
-            {paragraph}
-          </p>
-        ))}
-
-        <h2 className="mt-10 text-[13px] font-normal text-muted">Experience</h2>
-        <ul className="mt-2 space-y-2">
-          {shown.map((role) => (
-            <li
-              key={`${role.org}-${role.title}`}
-              className="text-[14px] leading-snug"
-            >
-              {role.url ? (
-                <a
-                  href={role.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="steam-link"
+            <h2 className="mt-10 text-[13px] font-normal text-bright/55">
+              Experience
+            </h2>
+            <ul className="mt-2 space-y-2">
+              {shown.map((role) => (
+                <li
+                  key={`${role.org}-${role.title}`}
+                  className="text-[14px] leading-snug text-bright"
                 >
-                  {role.org}
-                </a>
-              ) : (
-                <span className="text-ink">{role.org}</span>
-              )}
-              <span className="text-muted"> — {role.title}</span>
-              {/*
-                Dates as written in `profile-data` ("May 2026"), which is free
-                text shown as given everywhere else on the site. An open role
-                has no `end`; the dense panel renders that as "Present", so
-                this does too rather than inventing a second convention.
-              */}
-              <span className="text-muted/70">
-                {" · "}
-                {role.start} – {role.end ?? "Present"}
-              </span>
-            </li>
-          ))}
-        </ul>
+                  {role.url ? (
+                    <a
+                      href={role.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-bright/30 underline-offset-2 transition-colors hover:text-link hover:decoration-link"
+                    >
+                      {role.org}
+                    </a>
+                  ) : (
+                    <span>{role.org}</span>
+                  )}
+                  <span className="text-bright/80"> — {role.title}</span>
+                  {/*
+                    Dates as written in `profile-data` ("May 2026"), which is
+                    free text shown as given everywhere else on the site. An
+                    open role has no `end`; the dense panel renders that as
+                    "Present", so this does too rather than inventing a second
+                    convention.
+                  */}
+                  <span className="text-bright/55">
+                    {" · "}
+                    {role.start} – {role.end ?? "Present"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   );

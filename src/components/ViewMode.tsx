@@ -80,7 +80,24 @@ export function useViewMode() {
  * changes what the page is, and the label stays the same in both states, so
  * the pressed/unpressed pair is exactly the semantics on offer.
  */
-export function SimpleToggle({ className = "" }: { className?: string }) {
+export function SimpleToggle({
+  className = "",
+  fixed = false,
+}: {
+  className?: string;
+  /**
+   * Pin to the viewport's top right instead of sitting in the flow.
+   *
+   * The simplistic page uses this, at Bradley's request that the switch
+   * "stay in the same place across screens" — in the centred column it slid
+   * inward on a narrow window and outward on a wide one. The dense page
+   * doesn't: its top right is the nav's own `brad945 / $0.21 / avatar`
+   * cluster, so a pinned switch would land on top of it at any width where
+   * the nav fills the bar. There it stays on the Level row, which is where
+   * he asked for it and the one spot in that header that can hold it.
+   */
+  fixed?: boolean;
+}) {
   const { simple, toggle } = useViewMode();
 
   return (
@@ -88,25 +105,28 @@ export function SimpleToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-pressed={simple}
-      className={`inline-flex shrink-0 items-center gap-2 text-[13px] text-muted transition-colors hover:text-copy ${className}`}
+      className={`inline-flex shrink-0 items-center gap-2.5 text-[15px] transition-colors ${
+        fixed
+          ? "fixed right-5 top-5 z-20 text-bright/70 hover:text-bright"
+          : "text-muted hover:text-copy"
+      } ${className}`}
     >
       <span className="whitespace-nowrap">simplistic mode</span>
       {/*
-        26x14 track, 8px knob, 2px inset — small enough to read as a setting
-        rather than a call to action, which is the whole point of where it
-        sits. Written out per state rather than interpolated: Tailwind's
-        scanner reads source as text and cannot see a class name assembled at
-        runtime.
+        34x18 track, 12px knob, 3px inset — sized up from 26x14/8 at his
+        request to "make it bigger overall". Written out per state rather than
+        interpolated: Tailwind's scanner reads source as text and cannot see a
+        class name assembled at runtime.
       */}
       <span
-        className={`relative h-[14px] w-[26px] rounded-full border transition-colors ${
+        className={`relative h-[18px] w-[34px] rounded-full border transition-colors ${
           simple ? "border-link bg-link/25" : "border-line bg-panel2"
         }`}
         aria-hidden
       >
         <span
-          className={`absolute top-[2px] h-[8px] w-[8px] rounded-full transition-all ${
-            simple ? "left-[14px] bg-link" : "left-[2px] bg-muted"
+          className={`absolute top-[3px] h-[12px] w-[12px] rounded-full transition-all ${
+            simple ? "left-[19px] bg-link" : "left-[3px] bg-muted"
           }`}
         />
       </span>

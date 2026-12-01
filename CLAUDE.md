@@ -653,17 +653,22 @@ class would stop emitting.
   was tried and couldn't hold: covering pixels doesn't disable a document.
 - `src/components/SocialIcons.tsx` — the Links row marks, drawn as paths
   rather than pulled from an icon package.
-- `ViewMode.tsx` + `ProfileView.tsx` + `SimpleProfile.tsx` — **simplistic
-  mode**, the switch in the header's Level row. It swaps the whole home page
-  for a photo, a name, `aboutText` and a plain `roles` list, in the register of
-  fujia09.github.io and kabir.sh. **Every word on it is already his** — the
-  first-person work prose both references have is Bradley's to write, not this
-  site's to derive from `roles`. Unpersisted React state, because the server
-  can't read `localStorage` and persisting it would paint the dense page
-  first; both trees are built server-side and `ProfileView` mounts one, since
-  `display: none` would leave Exy and the prism's rAF loop running over it.
-  No switch at all while `privacyScreen` is on — it would be a door past the
-  cover.
+- `ViewMode.tsx` + `ProfileView.tsx` + `SimpleProfile.tsx` + `LoveReel.tsx` —
+  **simplistic mode**, in the register of fujia09.github.io and kabir.sh:
+  photo left, text right, all white, org links folded into the prose. The
+  switch is pinned to the viewport there (it has to sit still across widths)
+  and on the Level row in the dense header, which is the one spot that can
+  hold it — the top right there is the nav's own cluster.
+  **`simpleBio` in `about-data` is a TODO(bradley) draft with a blank
+  paragraph**, written because he asked for one after the first pass refused
+  to derive first-person prose from `roles` at all; its facts come off
+  `roles`, its personality is left as a slot. `LoveReel` spins `loves`, which
+  is his `aboutText` sentence taken apart — the two have to move together.
+  Unpersisted React state, because the server can't read `localStorage` and
+  persisting it would paint the dense page first; both trees are built
+  server-side and `ProfileView` mounts one, since `display: none` would leave
+  Exy and the prism's rAF loop running over it. No switch at all while
+  `privacyScreen` is on — it would be a door past the cover.
 - `src/app/play/page.tsx` — `/play`, deliberately near-empty, and **locked
   behind the Tech Stack easter egg** (see below). It exists so
   the nav's Play item can be a real link. It fetches the snapshot for one
