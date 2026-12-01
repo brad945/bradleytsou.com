@@ -1,7 +1,7 @@
 import Image from "next/image";
 import LoveReel from "@/components/LoveReel";
 import { simpleBio, type BioSegment } from "@/lib/about-data";
-import { profile, roles, socials } from "@/lib/profile-data";
+import { awards, profile, roles, socials } from "@/lib/profile-data";
 
 /**
  * The home page with everything taken off it: a photo, a name, one line he
@@ -191,6 +191,48 @@ export default function SimpleProfile() {
                     {" · "}
                     {role.start} – {role.end ?? "Present"}
                   </span>
+                </li>
+              ))}
+            </ul>
+
+            {/*
+              Awards, after Experience because a prize is a thing that
+              happened *to* a piece of work rather than a place he worked.
+              Same shape as the rows above it so the two read as one column of
+              facts, which they are.
+            */}
+            <h2 className="mt-10 text-[13px] font-normal text-bright/55">
+              Awards
+            </h2>
+            <ul className="mt-2 space-y-2">
+              {awards.map((award) => (
+                <li
+                  key={award.name}
+                  className="text-[14px] leading-snug text-bright"
+                >
+                  {award.href ? (
+                    <a
+                      href={award.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-bright/30 underline-offset-2 transition-colors hover:text-link hover:decoration-link"
+                    >
+                      {award.name}
+                    </a>
+                  ) : (
+                    <span>{award.name}</span>
+                  )}
+                  {award.detail && (
+                    <span className="text-bright/80"> — {award.detail}</span>
+                  )}
+                  {/* Omitted rather than guessed when it isn't known — the
+                      Calculus 3 row has no year because none was given. */}
+                  {award.year && (
+                    <span className="text-bright/55">
+                      {" · "}
+                      {award.year}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

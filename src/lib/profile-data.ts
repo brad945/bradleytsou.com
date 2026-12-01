@@ -488,6 +488,73 @@ export const favoriteGameFallbackHours = 1107;
  * list of values that can't self-correct — win a third and this stays 2 until
  * someone edits it.
  */
+/** One line in the Awards section. */
+export interface Award {
+  name: string;
+  /** What it was, in the fewest words that still let someone check it. */
+  detail?: string;
+  /** Free text, shown as given. Omitted when it isn't known. */
+  year?: string;
+  /** Where it can be verified. Omit when there's nowhere to point. */
+  href?: string;
+}
+
+/**
+ * Awards, newest first-ish but arranged by hand like everything else here.
+ *
+ * Bradley named four — the AMC one, Guardian, T-ETHER and the Calculus 3
+ * grade — and asked for "anything else u think relevent", which is the Tutor
+ * of the Month row. That one is already documented twice (the BRI Youth role
+ * blurb and the `/about` achievements), so it is the only honest addition:
+ * everything else that looked award-shaped in those lists was either a skill
+ * ("perfect pitch") or a joke ("4 figure % returns"), and neither is an award.
+ *
+ * **Three of these five already existed elsewhere in the codebase**, which is
+ * why none of the detail here is invented:
+ *   - Guardian and T-ETHER are `projects` entries carrying
+ *     `award: "Hackathon winner"`, and their placements come out of their own
+ *     blurbs verbatim. They are also the two behind `hackathonWins`.
+ *   - The AMC line is the `/about` achievement, word for word.
+ *   - Tutor of the Month is in the BRI Youth role.
+ * The Calculus 3 row is the only one Bradley supplied fresh, and it is the
+ * only one with no year, because he didn't give one and this file doesn't
+ * guess.
+ *
+ * That duplication is the thing to watch: edit a placement in `projects` and
+ * this list will not follow. It is hand-kept on purpose — an awards list is a
+ * different claim from a project list and shouldn't be derived from one — but
+ * the two have to be changed together.
+ */
+export const awards: Award[] = [
+  {
+    name: "1st place, Cal Hacks 12.0",
+    detail: "Bright Data track — Guardian, out of 700 projects",
+    year: "2025",
+    href: "https://devpost.com/software/guardian-ai-powered-fraud-prevention-for-your-money",
+  },
+  {
+    name: "Hackathon winner — T-ETHER",
+    detail:
+      "Invited to present at TwelveLabs' Multimodal AI series, out of 35 groups",
+    year: "2026",
+    href: "https://devpost.com/software/t-ether",
+  },
+  {
+    name: "AMC 12 Certificate of Distinction",
+    detail: "Top 1.5% nationally, invited to AIME",
+    year: "2024",
+  },
+  {
+    name: "A+ in Calculus 3",
+    detail: "99% on the final exam",
+  },
+  {
+    name: "Tutor of the Month, three times",
+    detail: "BRI Youth — 175+ hours logged",
+    year: "2020 – 2024",
+  },
+];
+
 export const hackathonWins: number | null = 2;
 
 export const profile = {
