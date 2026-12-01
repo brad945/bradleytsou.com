@@ -84,66 +84,72 @@ export function SimpleToggle() {
   const { simple, toggle } = useViewMode();
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-pressed={simple}
-      /*
-        **Pinned to the viewport and rendered once for both views** — see
-        `ProfileView`, which is the only thing that mounts it. Bradley asked
-        for it to "just be the same position of wherever it is consistently",
-        and sitting in each view's own layout could only ever approximate
-        that. One element outside both trees is the same position by
-        construction. (The last 10px of drift was not this element at all: a
-        page that scrolls has a 10px narrower layout viewport than one that
-        doesn't, so `right` resolved differently per view. `scrollbar-gutter`
-        in `globals.css` is the fix.)
+    /*
+      **Right edge of the header's column, not the viewport's** — "put the
+      mode toggle on the right of the header not all the way on the right".
+      Pinned out at `right-5` it sat in the black surround, detached from
+      everything.
 
-        **Opaque, which is what makes overlapping legible.** Above ~1280 it
-        sits in the dark surround right of the nav's own column and touches
-        nothing; below that it lands on the nav. Transparent, that was two
-        strings of text printed through each other. `bg-chrome` is the nav's
-        own fill, so where it lands on the bar it reads as part of it.
+      The band is the site's own column geometry: `mx-auto max-w-profile px-4`
+      is exactly what `SiteNav` gives its contents, so the switch lands on the
+      same right edge as the nav's login cluster and the profile header below
+      it. `inset-x-0` plus the reserved scrollbar gutter in `globals.css`
+      makes that edge the same pixel in both views — which is the other half
+      of the ask, and the reason this is one element outside both trees
+      rather than one per view.
 
-        `z-50` clears everything on either page. It would paint above the nav
-        anyway — the nav isn't positioned — but the sidebar menus and Exy's
-        layer are, and this has to stay clickable over them.
-      */
-      className="group/sw fixed right-5 top-5 z-50 inline-flex shrink-0 items-center gap-3 rounded-full bg-chrome/95 py-2 pl-4 pr-[11px] shadow-[0_1px_12px_rgba(0,0,0,0.45)] ring-1 ring-line/70 backdrop-blur-sm transition-[box-shadow,background-color] hover:bg-chrome hover:ring-line"
-    >
-      {/*
-        One label in both states, with the colour carrying which one it is —
-        a control whose *words* change is a button, and this is a switch.
-      */}
-      <span
-        className={`whitespace-nowrap text-[14px] leading-none transition-colors ${
-          simple ? "text-bright" : "text-muted group-hover/sw:text-copy"
-        }`}
-      >
-        simplistic mode
-      </span>
+      `top-[140px]` clears the 104px nav and lands level with the Level ring,
+      so in the dense view it reads as part of that row. The simplistic page
+      has no nav, but the position is identical by construction.
 
-      {/*
-        40x22 track, 16px knob, 3px inset, so the knob travels 18px.
+      The band is `pointer-events-none` and only the button takes them back:
+      it spans the full width, and a transparent strip across the page would
+      otherwise eat every click in the nav and the top of the column.
+    */
+    <div className="pointer-events-none fixed inset-x-0 top-[140px] z-50">
+      <div className="mx-auto flex max-w-profile justify-end px-4">
+        <button
+          type="button"
+          onClick={toggle}
+          aria-pressed={simple}
+          className="group/sw pointer-events-auto inline-flex shrink-0 items-center gap-3 rounded-full bg-chrome/95 py-2 pl-4 pr-[11px] shadow-[0_1px_12px_rgba(0,0,0,0.45)] ring-1 ring-line/70 backdrop-blur-sm transition-[box-shadow,background-color] hover:bg-chrome hover:ring-line"
+        >
+          {/*
+            One label in both states, with the colour carrying which one it
+            is — a control whose *words* change is a button, and this is a
+            switch.
+          */}
+          <span
+            className={`whitespace-nowrap text-[14px] leading-none transition-colors ${
+              simple ? "text-bright" : "text-muted group-hover/sw:text-copy"
+            }`}
+          >
+            simplistic mode
+          </span>
 
-        **No border on the track and the knob moves on `transform`.** The
-        first pass had both, and both are why it read as hand-made: a ring
-        inside a ring at this size is two hairlines fighting, and animating
-        `left` moves a box by relayout, which is what made the travel look
-        slightly stepped against the colour fade beside it.
-      */}
-      <span
-        className={`relative h-[22px] w-[40px] shrink-0 rounded-full transition-colors duration-200 ${
-          simple ? "bg-link" : "bg-ink/20 group-hover/sw:bg-ink/25"
-        }`}
-        aria-hidden
-      >
-        <span
-          className={`absolute left-[3px] top-[3px] h-[16px] w-[16px] rounded-full bg-bright shadow-[0_1px_2px_rgba(0,0,0,0.5)] transition-transform duration-200 ease-out ${
-            simple ? "translate-x-[18px]" : "translate-x-0"
-          }`}
-        />
-      </span>
-    </button>
+          {/*
+            40x22 track, 16px knob, 3px inset, so the knob travels 18px.
+
+            **No border on the track and the knob moves on `transform`.** The
+            first pass had both, and both are why it read as hand-made: a ring
+            inside a ring at this size is two hairlines fighting, and
+            animating `left` moves a box by relayout, which made the travel
+            look stepped against the colour fade beside it.
+          */}
+          <span
+            className={`relative h-[22px] w-[40px] shrink-0 rounded-full transition-colors duration-200 ${
+              simple ? "bg-link" : "bg-ink/20 group-hover/sw:bg-ink/25"
+            }`}
+            aria-hidden
+          >
+            <span
+              className={`absolute left-[3px] top-[3px] h-[16px] w-[16px] rounded-full bg-bright shadow-[0_1px_2px_rgba(0,0,0,0.5)] transition-transform duration-200 ease-out ${
+                simple ? "translate-x-[18px]" : "translate-x-0"
+              }`}
+            />
+          </span>
+        </button>
+      </div>
+    </div>
   );
 }
