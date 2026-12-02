@@ -93,9 +93,33 @@ const NAV_ITEMS: { label: string; href?: string; soft?: boolean }[] = [
  * the page, so restoring either is just re-adding the entry.
  */
 
-export default function SiteNav({ stats }: { stats: GitHubStats | null }) {
+export default function SiteNav({
+  stats,
+  bare = false,
+}: {
+  stats: GitHubStats | null;
+  /**
+   * Render the row's geometry with everything but the view switch hidden.
+   *
+   * The simplistic page has no nav, but it needs the switch to land on the
+   * same pixel it does here — and since the switch is *centred in the gap*
+   * between the items and the user block, where it sits depends on how wide
+   * both of those are. No constant can track that. So that page renders this
+   * component instead, bare: the mark, the items and the user block still
+   * take their space and still size the gap, they just paint nothing.
+   *
+   * `visibility: hidden` rather than `display: none` is the whole mechanism —
+   * it keeps the boxes in the layout while taking them out of the paint, the
+   * accessibility tree and the tab order.
+   */
+  bare?: boolean;
+}) {
+  /* Occupies its space, paints nothing. `contents` when not bare, so the
+     ordinary nav lays out exactly as it did before this prop existed. */
+  const ghost = bare ? "invisible" : "contents";
+
   return (
-    <nav className="bg-chrome">
+    <nav className={bare ? "bg-transparent" : "bg-chrome"}>
       {/*
         104px is Steam's own `#global_header .content` height — ours was 48,
         under half of it, which is most of why the top of the page didn't read
@@ -135,7 +159,18 @@ export default function SiteNav({ stats }: { stats: GitHubStats | null }) {
           component — see `NavMark`, which also carries the reasoning for
           `/#top`, the per-glyph stagger and the `overflow-visible`.
         */}
-        <NavMark />
+        <span className={ghost}>
+          <NavMark />
+        </span>
+
+        {/*
+          Spacer. With the one holding the switch below, the row's free space
+          splits in two equal parts, which is what centres the switch in the
+          gap between the items and the user block — "have it be centered
+          between the 5 pages and the gh pfp". The items used to carry
+          `flex-1` themselves and so sat hard against the switch.
+        */}
+        <div className="flex-1" />
 
         {/*
           `flex-1` + `justify-center` puts the items in the middle of the bar
@@ -145,7 +180,11 @@ export default function SiteNav({ stats }: { stats: GitHubStats | null }) {
           and it doesn't need the absolute positioning that true centring would
           (which would let the items slide under the user block when narrow).
         */}
-        <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-5 gap-y-1">
+        <ul
+          className={`flex flex-wrap items-center justify-center gap-x-5 gap-y-1 ${
+            bare ? "invisible" : ""
+          }`}
+        >
           {NAV_ITEMS.map((item) => (
             <li key={item.label}>
               {item.href ? (
@@ -177,7 +216,9 @@ export default function SiteNav({ stats }: { stats: GitHubStats | null }) {
           `/play` — the nav is on those too and they have no second view, so
           `SimpleToggle` returns null outside a `ViewModeProvider`.
         */}
-        <SimpleToggle />
+        <div className="flex flex-1 justify-center">
+          <SimpleToggle />
+        </div>
 
         {stats && (
           /*
@@ -200,7 +241,7 @@ export default function SiteNav({ stats }: { stats: GitHubStats | null }) {
           */
           <HoverNote
             note="pulled live from cashapp api"
-            className="inline-flex"
+            className={`inline-flex ${bare ? "invisible" : ""}`}
           >
             <a
               href={stats.profileUrl}

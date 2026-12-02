@@ -222,7 +222,10 @@ export default async function Home() {
         steam
       ) : (
         <ViewModeProvider>
-          <ProfileView steam={steam} simple={<SimpleProfile />} />
+          <ProfileView
+            steam={steam}
+            simple={<SimpleProfile stats={snapshot.stats} />}
+          />
         </ViewModeProvider>
       )}
     </>

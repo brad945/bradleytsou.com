@@ -127,7 +127,7 @@ export function SimpleToggle() {
           simple ? "text-bright" : "text-copy/70 group-hover/sw:text-copy"
         }`}
       >
-        simple
+        simple mode
       </span>
 
       {/*
