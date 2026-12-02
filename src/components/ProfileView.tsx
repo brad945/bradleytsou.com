@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { useViewMode } from "@/components/ViewMode";
 
 /**
- * Picks which home page is on screen. Both trees are rendered on the server
+ * Picks which home page is on screen. **The plain one is the default**; the
+ * Steam profile is what the switch turns on. Both trees are rendered on the server
  * and handed over as props, so this file holds no markup of its own — it is
  * the one client boundary the switch needs, and everything inside either view
  * stays a server component.
@@ -32,7 +33,7 @@ export default function ProfileView({
   steam: ReactNode;
   simple: ReactNode;
 }) {
-  const { simple: on } = useViewMode();
+  const { showSteam } = useViewMode();
 
   /*
    * The switch is no longer mounted here. It sits in the nav's own row on
@@ -40,5 +41,5 @@ export default function ProfileView({
    * Bradley wanted it in the header rather than floating over the page. Each
    * view renders it; `ViewModeProvider` above this is what they share.
    */
-  return <>{on ? simple : steam}</>;
+  return <>{showSteam ? steam : simple}</>;
 }

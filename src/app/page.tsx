@@ -207,8 +207,10 @@ export default async function Home() {
       {/*
         Two home pages, one route.
 
-        The dense profile is the real one and the default; "simplistic mode"
-        swaps it for a photo, a name and a paragraph — see `SimpleProfile`.
+        **The plain page is the default now**, and the switch — labelled
+        "steam" — turns the dense profile on. Both are true about him; this
+        is only which one a visitor meets first. See `SimpleProfile` and
+        `ViewMode`.
         Both trees are built here on the server and `ProfileView` mounts one,
         so the switch costs a client boundary and no duplicated markup.
 

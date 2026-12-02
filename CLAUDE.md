@@ -654,7 +654,12 @@ class would stop emitting.
 - `src/components/SocialIcons.tsx` — the Links row marks, drawn as paths
   rather than pulled from an icon package.
 - `ViewMode.tsx` + `ProfileView.tsx` + `SimpleProfile.tsx` + `LoveReel.tsx` —
-  **simplistic mode**, in the register of fujia09.github.io and kabir.sh:
+  **the plain page, which is now what `/` opens on**; the Steam profile is
+  behind the switch, labelled "steam" and off on arrival. Note the
+  consequence: the server renders the default, so `/`'s indexed HTML is the
+  plain page — JSON-LD is emitted outside the switch and unaffected, but the
+  activity feed, experience rows and tech stack are not in the markup a
+  crawler sees. In the register of fujia09.github.io and kabir.sh:
   photo left, text right, all white, org links folded into the prose. The
   switch is **one element, mounted by `ProfileView` outside both trees** and
   pinned at `top-5 right-5` — the same position by construction, which is

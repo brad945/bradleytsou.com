@@ -10,21 +10,33 @@ import {
 } from "react";
 
 /**
- * Which version of the home page is being shown: the Steam profile, or the
- * plain one-column personal site behind "simplistic mode".
+ * Which version of the home page is being shown.
  *
- * Bradley asked for the second after a handful of sites he likes —
- * fujia09.github.io and kabir.sh — where the whole page is a photo, a name, a
- * few lines of what you do and a row of links. The profile page is the
- * opposite bet: it earns its credibility by being dense and all-fetched. Both
- * are true about him, so this is a toggle rather than a redesign.
+ * **The plain page is the default, and the Steam profile is behind the
+ * switch.** That is the reverse of how this started and it was Bradley's
+ * call: "when u click on bradleytsou.com the toggle should say 'steam' …
+ * and start on the what is currently knwon as the simple page". So the bit
+ * here is `showSteam`, false on arrival.
+ *
+ * The plain page came from a handful of sites he likes — fujia09.github.io
+ * and kabir.sh — where the whole page is a photo, a name, a few lines of what
+ * you do and a row of links. The profile page is the opposite bet: it earns
+ * its credibility by being dense and all-fetched. Both are true about him,
+ * which is why this is a switch rather than a redesign — the change here is
+ * only which one a visitor meets first.
+ *
+ * **Worth knowing: this also changes what gets indexed.** The server renders
+ * whichever view is the default, so `/`'s HTML is now the plain page. The
+ * JSON-LD is emitted outside the switch and is unaffected, but the activity
+ * feed, experience rows and tech stack are no longer in the markup a crawler
+ * sees.
  *
  * **Plain React state, like `PlayMode`, and for a different reason.** That one
  * is unpersisted because Bradley asked for it to reset; this one is
  * unpersisted because persisting it would show the wrong page first. The
- * server has no way to read a visitor's `localStorage`, so it would render the
- * profile, hydrate, and only then swap — a full page of Steam panels flashing
- * past on the way to a page of text. Making it stick means moving the
+ * server has no way to read a visitor's `localStorage`, so it would render
+ * the default, hydrate, and only then swap — a page of text flashing past on
+ * the way to the Steam profile, or the reverse before this change. Making it stick means moving the
  * decision before first paint (a blocking inline script writing an attribute
  * on `<html>`, the way theme switchers do it), which is a bigger change than
  * the toggle itself and worth doing deliberately if he wants it.
@@ -34,7 +46,7 @@ import {
  * reachable from inside either one.
  */
 const ViewModeContext = createContext<{
-  simple: boolean;
+  showSteam: boolean;
   toggle: () => void;
   /**
    * Whether a provider is actually above this. False in the default value, so
@@ -53,17 +65,17 @@ const ViewModeContext = createContext<{
    * rather than strand a visitor on the simplified version with a dead
    * control for getting back.
    */
-  simple: false,
+  showSteam: false,
   toggle: () => {},
   present: false,
 });
 
 export function ViewModeProvider({ children }: { children: ReactNode }) {
-  const [simple, setSimple] = useState(false);
-  const toggle = useCallback(() => setSimple((on) => !on), []);
+  const [showSteam, setShowSteam] = useState(false);
+  const toggle = useCallback(() => setShowSteam((on) => !on), []);
   const value = useMemo(
-    () => ({ simple, toggle, present: true }),
-    [simple, toggle],
+    () => ({ showSteam, toggle, present: true }),
+    [showSteam, toggle],
   );
 
   return (
@@ -78,10 +90,10 @@ export function useViewMode() {
 }
 
 /**
- * The switch itself, rendered in both views — the Steam header's right-hand
- * block beside the Level ring, and the top-right of the simple page. There is
- * no route change behind it, so a view with no switch in it would be a view
- * with no way out.
+ * The switch itself, in the nav's row and therefore in both views — the real
+ * nav on the Steam page, the same component rendered `bare` on the plain one.
+ * There is no route change behind it, so a view with no switch in it would be
+ * a view with no way out.
  *
  * **Not a `.solid`**, on purpose and twice over. Round boxes are excluded from
  * that system anyway (the walls are rectangles butted against a face's edges,
@@ -92,48 +104,49 @@ export function useViewMode() {
  *
  * `aria-pressed` rather than a `role="switch"` checkbox: it is a button that
  * changes what the page is, and the label stays the same in both states, so
- * the pressed/unpressed pair is exactly the semantics on offer.
+ * the pressed/unpressed pair is exactly the semantics on offer. The visible
+ * word is one lowercase noun, so the button also carries an `aria-label`
+ * saying what pressing it does.
  */
 export function SimpleToggle() {
-  const { simple, toggle, present } = useViewMode();
+  const { showSteam, toggle, present } = useViewMode();
 
   /* No provider above us — see `present`. The nav renders on routes that
-     have no simplistic view, and a switch there would be a dead control. */
+     have no second view, and a switch there would be a dead control. */
   if (!present) return null;
 
   return (
     /*
-      **In the flow, not floating.** Bradley: "i told u literlaly just put iti
-      in the header between the 5 pages and the github fprofile button". It
-      was `position: fixed` for two rounds, which is what made it read as
-      something hovering over the page rather than part of it. It is a flex
-      child of the nav now, sat between the items list and the user block,
-      and the simplistic page reproduces that row's geometry so the switch
-      lands on the same pixel in both — see `SimpleProfile`.
+      **It names the thing it switches to, and it is off on arrival.** The
+      plain page is the site's front door now, so the bit behind this is
+      "show the Steam profile" and the resting state is the one a visitor
+      lands in. The label is the destination rather than the current state,
+      which is the one spelling that works when off is the default — "simple
+      mode", unpressed, on the simple page would have read as broken.
+
+      Half opacity at rest, rising to 90% under the pointer, at Bradley's
+      request. It sits among 12px nav links at `text-copy/70`, so at full
+      strength it was the loudest thing in a bar it is meant to sit quietly
+      in — and on the plain page, where it is the only control on screen,
+      quiet is the whole point.
     */
     <button
       type="button"
       onClick={toggle}
-      aria-pressed={simple}
-      className="group/sw inline-flex shrink-0 items-center gap-2.5 rounded-full bg-ink/[0.07] py-[7px] pl-3.5 pr-[9px] ring-1 ring-line/60 transition-colors hover:bg-ink/[0.12] hover:ring-line"
+      aria-pressed={showSteam}
+      aria-label="Show the Steam profile layout"
+      className="group/sw inline-flex shrink-0 items-center gap-2.5 rounded-full bg-ink/[0.07] py-[7px] pl-3.5 pr-[9px] opacity-50 ring-1 ring-line/60 transition-[opacity,background-color,box-shadow] duration-200 hover:bg-ink/[0.12] hover:opacity-90 hover:ring-line"
     >
-      {/*
-        One label in both states, with the colour carrying which one it is —
-        a control whose *words* change is a button, and this is a switch.
-        12px uppercase to sit with `NAV_LINK`, which is the row it's in.
-      */}
       <span
         className={`whitespace-nowrap text-[12px] uppercase tracking-[0.08em] transition-colors ${
-          simple ? "text-bright" : "text-copy/70 group-hover/sw:text-copy"
+          showSteam ? "text-bright" : "text-copy"
         }`}
       >
-        simple mode
+        steam
       </span>
 
       {/*
         34x18 track, 13px knob, 2.5px inset, so the knob travels 16px.
-        Smaller than the floating version was — it shares a 104px bar with
-        12px nav items now, and the old 40x22 made it the loudest thing in it.
 
         **No border on the track and the knob moves on `transform`.** A ring
         inside a ring at this size is two hairlines fighting, and animating
@@ -142,13 +155,13 @@ export function SimpleToggle() {
       */}
       <span
         className={`relative h-[18px] w-[34px] shrink-0 rounded-full transition-colors duration-200 ${
-          simple ? "bg-link" : "bg-ink/20 group-hover/sw:bg-ink/25"
+          showSteam ? "bg-link" : "bg-ink/20 group-hover/sw:bg-ink/25"
         }`}
         aria-hidden
       >
         <span
           className={`absolute left-[2.5px] top-[2.5px] h-[13px] w-[13px] rounded-full bg-bright shadow-[0_1px_2px_rgba(0,0,0,0.5)] transition-transform duration-200 ease-out ${
-            simple ? "translate-x-[16px]" : "translate-x-0"
+            showSteam ? "translate-x-[16px]" : "translate-x-0"
           }`}
         />
       </span>
