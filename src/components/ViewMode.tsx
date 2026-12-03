@@ -124,18 +124,26 @@ export function SimpleToggle() {
       which is the one spelling that works when off is the default — "simple
       mode", unpressed, on the simple page would have read as broken.
 
-      Half opacity at rest, rising to 90% under the pointer, at Bradley's
-      request. It sits among 12px nav links at `text-copy/70`, so at full
-      strength it was the loudest thing in a bar it is meant to sit quietly
-      in — and on the plain page, where it is the only control on screen,
-      quiet is the whole point.
+      **A quarter opacity at rest, rising to 95% under the pointer**, both
+      asked for by name — 50/90 first, then down at rest and up on hover. It
+      sits among 12px nav links at `text-copy/70`, so at full strength it was
+      the loudest thing in a bar it is meant to sit quietly in — and on the
+      plain page, where it is the only control on screen, quiet is the whole
+      point.
+
+      25% is low enough to be worth stating what still holds at it: the
+      opacity is on the button, so the ring and the track fade with the
+      label rather than leaving a visible outline around nothing, and
+      `aria-label` carries the control's purpose regardless of what it
+      renders at. Nothing here is keyboard- or screen-reader-gated on the
+      opacity — a faint control is still a focusable one.
     */
     <button
       type="button"
       onClick={toggle}
       aria-pressed={showSteam}
       aria-label="Show the Steam profile layout"
-      className="group/sw inline-flex shrink-0 items-center gap-2.5 rounded-full bg-ink/[0.07] py-[7px] pl-3.5 pr-[9px] opacity-50 ring-1 ring-line/60 transition-[opacity,background-color,box-shadow] duration-200 hover:bg-ink/[0.12] hover:opacity-90 hover:ring-line"
+      className="group/sw inline-flex shrink-0 items-center gap-2.5 rounded-full bg-ink/[0.07] py-[7px] pl-3.5 pr-[9px] opacity-25 ring-1 ring-line/60 transition-[opacity,background-color,box-shadow] duration-200 hover:bg-ink/[0.12] hover:opacity-95 hover:ring-line"
     >
       <span
         className={`whitespace-nowrap text-[12px] uppercase tracking-[0.08em] transition-colors ${
