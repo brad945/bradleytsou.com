@@ -514,6 +514,9 @@ export interface Award {
  *   - Guardian and T-ETHER are `projects` entries carrying
  *     `award: "Hackathon winner"`, and their placements come out of their own
  *     blurbs verbatim. They are also the two behind `hackathonWins`.
+ *     The exception is T-ETHER's "1st place, SB Hacks 12.0, TwelveLabs
+ *     track", which Bradley supplied directly so the row reads like
+ *     Guardian's; its blurb only carries the invitation.
  *   - The AMC line is the `/about` achievement, word for word.
  *   - Tutor of the Month is in the BRI Youth role.
  * The Calculus 3 row is the only one Bradley supplied fresh, and it is the
@@ -537,9 +540,9 @@ export const awards: Award[] = [
     href: "https://devpost.com/software/guardian-ai-powered-fraud-prevention-for-your-money",
   },
   {
-    name: "Hackathon winner, T-ETHER",
+    name: "1st place, SB Hacks 12.0",
     detail:
-      "Invited to present at TwelveLabs' Multimodal AI series, out of 35 groups",
+      "T-ETHER, TwelveLabs track, invited to present at TwelveLabs' Multimodal AI series, out of 35 groups",
     year: "2026",
     href: "https://devpost.com/software/t-ether",
   },
