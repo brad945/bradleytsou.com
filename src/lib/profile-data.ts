@@ -519,9 +519,12 @@ export interface Award {
  *     Guardian's; its blurb only carries the invitation.
  *   - The AMC line is the `/about` achievement, word for word.
  *   - Tutor of the Month is in the BRI Youth role.
- * The Calculus 3 row is the only one Bradley supplied fresh, and it is the
- * only one with no year, because he didn't give one and this file doesn't
- * guess.
+ * The Calculus 3 row is the only one of those five Bradley supplied fresh,
+ * and it is the only one with no year, because he didn't give one and this
+ * file doesn't guess.
+ *
+ * A sixth came later, also supplied fresh and in his words, joke included:
+ * the YC S26 row. Its year is the batch's own.
  *
  * One em dash per row, and it's the one the renderer puts between `name`
  * and `detail` — keep dashes out of the fields themselves or a row ends up
@@ -545,6 +548,11 @@ export const awards: Award[] = [
       "T-ETHER, TwelveLabs track, invited to present at TwelveLabs' Multimodal AI series, out of 35 groups",
     year: "2026",
     href: "https://devpost.com/software/t-ether",
+  },
+  {
+    name: "Top 10%, final stage in YC apps for S26",
+    detail: "but doesn't everyone get this lol",
+    year: "2026",
   },
   {
     name: "AMC 12 Certificate of Distinction",
