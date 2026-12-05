@@ -117,7 +117,11 @@ export type BioSegment = string | { text: string; href: string };
  * both names gone and what he did there in their place, in his own rough
  * words: backend systems, then PR code review automation and harnesses for
  * creator inputs (the first), personalized agent sourcing outreach (the
- * second). Neither has a `roles` entry, so this sentence is the only place on
+ * second). **The second is worded off the code, not off that phrase**: the
+ * Autonomous Search repos this account can see (`travislong/autonomous-sourcing`,
+ * `brad945/sweeperAS`) are sourcing, screening, model judges and ranking, with
+ * no outreach in them, and he had left the wording open. The first and the
+ * Swarms list are his word alone; no repo for either is visible to check. Neither has a `roles` entry, so this sentence is the only place on
  * the site that work appears. Swarms AI is named and linked because he
  * already names it beside his own name in `stints`; the list after it is his
  * too. Don't put the two company names back.
@@ -145,7 +149,7 @@ export const simpleBio: BioSegment[][] = [
     { text: "MedImpact", href: "https://www.medimpact.com" },
     ", and modeled dining-hall waste against behavioral-economics theory at ",
     { text: "UCSB", href: "https://www.ucsb.edu" },
-    ". i've worked at startups too: backend systems, then automated PR code review and harnesses for creator inputs; personalized agents for sourcing outreach; and now at ",
+    ". i've worked at startups too: backend systems, then automated PR code review and harnesses for creator inputs; agents that source, screen and rank candidates for recruiters; and now at ",
     { text: "Swarms AI", href: "https://swarms.ai" },
     ", fullstack, data, MCPs and SDKs, and the frameworks and infra that agent swarms run on. further back i built website UI and taught math, violin and piano at ",
     { text: "BRI Youth", href: "https://briyouth.wixsite.com/briyouth" },
