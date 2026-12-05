@@ -153,7 +153,16 @@ export default function SimpleProfile({
                 {stints.map((stint) => (
                   <span key={stint.key} className="block whitespace-nowrap">
                     <span className="text-bright/40">{stint.key} = </span>
-                    {stint.value}
+                    {/* Same link treatment as the prose below: white with
+                        an underline at rest, blue under the pointer. */}
+                    <a
+                      href={stint.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-bright/40 underline-offset-2 transition-colors hover:text-link hover:decoration-link"
+                    >
+                      {stint.value}
+                    </a>
                   </span>
                 ))}
               </p>

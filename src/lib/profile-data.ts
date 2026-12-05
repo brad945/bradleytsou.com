@@ -574,13 +574,17 @@ export const awards: Award[] = [
  * The line beside the name on the plain page, and only there: where he was,
  * is and is going, written like three assignments. Bradley's words and his
  * joke — "prev = medimpact, curr = swarms ai, next = salesforce" — so the
- * values stay lowercase and unlinked, and nothing derives them from `roles`.
+ * values stay lowercase and nothing derives them from `roles`.
  * Hand-kept, which means it goes stale the day "next" becomes "curr".
+ *
+ * Each links out, to where he said: the two companies' own sites, and for
+ * Salesforce his LinkedIn post announcing it rather than salesforce.com,
+ * since the post is the part that's about him.
  */
-export const stints: { key: string; value: string }[] = [
-  { key: "prev", value: "medimpact" },
-  { key: "curr", value: "swarms ai" },
-  { key: "next", value: "salesforce" },
+export const stints: { key: string; value: string; href: string }[] = [
+  { key: "prev", value: "medimpact", href: "https://www.medimpact.com" },
+  { key: "curr", value: "swarms ai", href: "https://swarms.ai" },
+  { key: "next", value: "salesforce", href: "https://lnkd.in/p/g4sSFmEp" },
 ];
 
 export const hackathonWins: number | null = 2;
