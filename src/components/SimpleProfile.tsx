@@ -3,7 +3,7 @@ import LoveReel from "@/components/LoveReel";
 import { simpleBio, type BioSegment } from "@/lib/about-data";
 import SiteNav from "@/components/SiteNav";
 import type { GitHubStats } from "@/lib/github";
-import { awards, profile, roles, socials } from "@/lib/profile-data";
+import { awards, profile, roles, socials, stints } from "@/lib/profile-data";
 
 /**
  * The home page with everything taken off it: a photo, a name, one line he
@@ -134,9 +134,30 @@ export default function SimpleProfile({
           />
 
           <div className="min-w-0 flex-1">
-            <h1 className="text-[30px] font-light leading-tight text-bright">
-              {profile.name}
-            </h1>
+            {/*
+              Name, then `stints` to its right in mono — it's written as
+              three assignments, so it's set like code, one per line.
+
+              Stacked rather than on one comma-separated line because that
+              line doesn't fit: the name is ~215px of a ~532px column and 52
+              mono characters need ~375px at any size worth reading, so it
+              wrapped under the name, which is not "to the right of". Three
+              11px lines at 13px leading are 39px, the height of the name's
+              own line box, so the block sits beside it as one object.
+            */}
+            <div className="flex items-center gap-5">
+              <h1 className="text-[30px] font-light leading-tight text-bright">
+                {profile.name}
+              </h1>
+              <p className="font-mono text-[11px] leading-[13px] text-bright/70">
+                {stints.map((stint) => (
+                  <span key={stint.key} className="block whitespace-nowrap">
+                    <span className="text-bright/40">{stint.key} = </span>
+                    {stint.value}
+                  </span>
+                ))}
+              </p>
+            </div>
 
             {/*
               The three "@" lines that used to sit here are gone — he asked
