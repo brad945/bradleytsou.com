@@ -106,16 +106,21 @@ export type BioSegment = string | { text: string; href: string };
  * two or three first-person sentences with the orgs linked inside them, and
  * that is what this is.
  *
- * The first two paragraphs are transcribed off `roles` with nothing invented
+ * The first two paragraphs are transcribed off `roles` with nothing invented,
+ * the startups sentence aside (see below)
  * — still **TODO(bradley)** in the sense that they're written *about* him
  * rather than *by* him, and a rewrite is welcome. The third is his own, given
  * verbatim in chat.
  *
- * Autonomous Search and Hologram are named in paragraph two but **have no
- * `roles` entry**, so they appear here and nowhere else on the site — not in
- * the Experience list below, not on the profile page. They also aren't
- * linked, because no URL has been given for either. Both are one edit away
- * whenever that changes.
+ * **The startups sentence names the work, not the companies**, at Bradley's
+ * request. It used to read "Autonomous Search and Hologram"; he asked for
+ * both names gone and what he did there in their place, in his own rough
+ * words: backend systems, then PR code review automation and harnesses for
+ * creator inputs (the first), personalized agent sourcing outreach (the
+ * second). Neither has a `roles` entry, so this sentence is the only place on
+ * the site that work appears. Swarms AI is named and linked because he
+ * already names it beside his own name in `stints`; the list after it is his
+ * too. Don't put the two company names back.
  *
  * Lowercase on purpose, to sit with `aboutText` and the "i love" line above
  * it. Proper nouns keep their capitals.
@@ -140,7 +145,9 @@ export const simpleBio: BioSegment[][] = [
     { text: "MedImpact", href: "https://www.medimpact.com" },
     ", and modeled dining-hall waste against behavioral-economics theory at ",
     { text: "UCSB", href: "https://www.ucsb.edu" },
-    ". i've worked for a couple of startups too — Autonomous Search and Hologram — and further back built website UI and taught math, violin and piano at ",
+    ". i've worked at startups too: backend systems, then automated PR code review and harnesses for creator inputs; personalized agents for sourcing outreach; and now at ",
+    { text: "Swarms AI", href: "https://swarms.ai" },
+    ", fullstack, data, MCPs and SDKs, and the frameworks and infra that agent swarms run on. further back i built website UI and taught math, violin and piano at ",
     { text: "BRI Youth", href: "https://briyouth.wixsite.com/briyouth" },
     ".",
   ],
