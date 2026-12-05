@@ -361,12 +361,9 @@ export default function ProfileHeader({ stats }: ProfileHeaderProps) {
                   once a line already wraps, so with nowrap it's dead weight.
                 */
                 /*
-                  All three lines are white now. Each used to carry its org's
-                  colour via `line.className` — Berkeley gold, MedImpact purple,
-                  DevEval teal — and that per-line hook is gone with them, so
-                  the only way a line differs from its neighbours is its words.
-                  Restoring it means putting `className` back on the entries in
-                  profile-data and reading it here again.
+                  All three lines are white, org links included. The links
+                  carried Berkeley gold, MedImpact purple and DevEval teal
+                  until Bradley asked for those gone; see `renderBioLine`.
                 */
                 className={`max-w-[46ch] whitespace-nowrap text-[20px] font-normal leading-tight text-bright ${
                   i === 0 ? "mt-2.5" : "mt-1"

@@ -5,14 +5,13 @@ import type { BioLine } from "@/lib/profile-data";
  * leaving the rest as plain text. Splitting at render keeps the sentence one
  * editable string in `profile-data` rather than three fragments.
  *
- * **`line.className` colours the link, not the line.** The org colours were on
- * the whole sentence once and then taken off entirely when Bradley wanted the
- * bio white; this is the third position and the useful one — the sentence
- * stays white and the org name carries its own colour, so the colour marks
- * exactly the word it belongs to instead of tinting a line of unrelated text.
+ * **The links are white too, at Bradley's request** — "all white text get
+ * rid of the purple and orange and teal ones". The org colours have been on
+ * the whole sentence, off entirely, and on the link alone; this is off again,
+ * and no entry in `profile-data` sets `className` any more. The hook is still
+ * read here, so putting a colour back is one line on the entry.
  *
- * The underline stays. `decoration-current` means it takes the org colour
- * automatically, so it still reads as a link without needing link-blue.
+ * The underline and the semibold stay, and are now all that marks the link.
  *
  * **Its own module because two views render these lines now** — the Steam
  * header and the simplistic one. It lived in `ProfileHeader` while that was
