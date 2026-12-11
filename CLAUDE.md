@@ -672,6 +672,17 @@ class would stop emitting.
   to derive first-person prose from `roles` at all; its facts come off
   `roles`, its personality is left as a slot. `LoveReel` spins `loves`, which
   is his `aboutText` sentence taken apart — the two have to move together.
+  **The state lives in the root layout** (`ViewModeProvider`, beside
+  `PlayModeProvider`), not around the two trees in `page.tsx` where it began.
+  There it was state about `/` alone, so steam mode fell off on the way to
+  `/about` or `/play` and back — Bradley: "when steam mode is on via the
+  toggle, its on". Three parts hold that: the layout survives a soft
+  navigation; every route but `/` counts as steam mode (those pages only exist
+  in that layout), so the switch reads on there, being there sets it, and
+  turning it off goes to `/`; and **links home from another route must be
+  soft** — `NavLink` and `NavMark` use the router off `/`, since a plain `<a>`
+  reloads and rebuilds the state at its default. A reload of `/` still resets
+  it.
   Unpersisted React state, because the server can't read `localStorage` and
   persisting it would paint the dense page first; both trees are built
   server-side and `ProfileView` mounts one, since `display: none` would leave
@@ -1270,9 +1281,10 @@ code implementing it. `PlayMode.tsx`.
 **Every link into `/play` therefore has to be a `next/link`.** A plain `<a>`
 reloads the document and lands on the locked page even for someone who has
 just unlocked it. That's the `soft` flag on the nav's Play item, and the rest
-of the nav stays anchors on purpose — three of them are in-page fragments
-whose interaction with `scroll-padding-top` is worked out and not worth
-re-deriving.
+of the nav stays anchors **on `/`** on purpose — three of them are in-page
+fragments whose interaction with `scroll-padding-top` is worked out and not
+worth re-deriving. Off `/` they are all `next/link` now, for the view switch;
+see `NavLink`.
 
 **It costs 8 kB on `/about` and `/play`, and buys nothing there.** `next/link`
 is a static import in `SiteNav`, so every page that renders the nav pays for

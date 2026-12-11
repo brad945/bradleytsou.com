@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import BtMark from "@/components/BtMark";
 import { profile } from "@/lib/profile-data";
 
@@ -84,6 +85,8 @@ export default function NavMark() {
     }
   };
   useEffect(() => clearHold, []);
+  const pathname = usePathname();
+  const router = useRouter();
   const [falling, setFalling] = useState(false);
   /*
    * Set once the glyphs are off the page. `falling` alone isn't enough: the
@@ -182,7 +185,28 @@ export default function NavMark() {
           navigate home on top of it.
         */
         onClick={(e) => {
-          if (falling) e.preventDefault();
+          if (falling) {
+            e.preventDefault();
+            return;
+          }
+          /*
+            Off the home page, go home through the router. As a plain anchor
+            this reloaded the document, which rebuilds the view switch at its
+            default and dropped steam mode — see `ViewMode`. On `/` it stays
+            the same-document `#top` jump it always was. Modified clicks are
+            left alone so a new tab still opens one.
+          */
+          if (
+            pathname !== "/" &&
+            !e.metaKey &&
+            !e.ctrlKey &&
+            !e.shiftKey &&
+            !e.altKey &&
+            e.button === 0
+          ) {
+            e.preventDefault();
+            router.push("/");
+          }
         }}
         className={`group/mark text-bright motion-reduce:transition-opacity motion-reduce:hover:opacity-80 ${
           gone ? "pointer-events-none" : ""

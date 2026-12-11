@@ -9,7 +9,6 @@ import SimpleProfile from "@/components/SimpleProfile";
 import SiteNav from "@/components/SiteNav";
 import Sidebar from "@/components/Sidebar";
 import Comments from "@/components/Comments";
-import { ViewModeProvider } from "@/components/ViewMode";
 
 // Parked, and swapped for Comments. Everything works — the route, the store,
 // the flying emoji — it's just not what's wanted on the page right now.
@@ -223,12 +222,10 @@ export default async function Home() {
       {privacyScreen ? (
         steam
       ) : (
-        <ViewModeProvider>
-          <ProfileView
-            steam={steam}
-            simple={<SimpleProfile stats={snapshot.stats} />}
-          />
-        </ViewModeProvider>
+        <ProfileView
+          steam={steam}
+          simple={<SimpleProfile stats={snapshot.stats} />}
+        />
       )}
     </>
   );

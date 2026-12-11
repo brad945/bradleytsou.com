@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import NavLink from "@/components/NavLink";
 import NavMark from "@/components/NavMark";
 import { SimpleToggle } from "@/components/ViewMode";
 import type { GitHubStats } from "@/lib/github";
@@ -188,15 +188,13 @@ export default function SiteNav({
           {NAV_ITEMS.map((item) => (
             <li key={item.label}>
               {item.href ? (
-                item.soft ? (
-                  <Link href={item.href} className={NAV_LINK}>
-                    {item.label}
-                  </Link>
-                ) : (
-                  <a href={item.href} className={NAV_LINK}>
-                    {item.label}
-                  </a>
-                )
+                <NavLink
+                  href={item.href}
+                  soft={item.soft}
+                  className={NAV_LINK}
+                >
+                  {item.label}
+                </NavLink>
               ) : (
                 /* Not an anchor — see NAV_ITEMS. */
                 <span
@@ -212,9 +210,9 @@ export default function SiteNav({
 
         {/*
           The view switch, between the items and the user block, which is
-          where Bradley asked for it. It renders nothing on `/about` and
-          `/play` — the nav is on those too and they have no second view, so
-          `SimpleToggle` returns null outside a `ViewModeProvider`.
+          where Bradley asked for it. On `/about` and `/play` it reads on,
+          since those routes only exist in the Steam layout, and turning it
+          off there goes home to the plain page. See `ViewMode`.
         */}
         <div className="flex flex-1 justify-center">
           <SimpleToggle />

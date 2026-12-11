@@ -4,10 +4,12 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
 /**
  * Which version of the home page is being shown.
@@ -41,21 +43,38 @@ import {
  * on `<html>`, the way theme switchers do it), which is a bigger change than
  * the toggle itself and worth doing deliberately if he wants it.
  *
- * The provider wraps *both* trees in `page.tsx` — see `ProfileView`, which is
- * what actually picks one. It has to sit above both, because the switch is
- * reachable from inside either one.
+ * ## Where it lives, and why steam mode used to fall off
+ *
+ * **The provider is in the root layout**, beside `PlayModeProvider` and for
+ * the same reason: the App Router doesn't remount a shared layout when the
+ * page segment changes, so the bit survives a soft navigation. It used to
+ * wrap the two trees in `page.tsx`, which made it state about `/` alone —
+ * `/about` and `/play` had no provider and so no switch, and coming back
+ * built a fresh one, off. Bradley: "when steam mode is on via the toggle,
+ * its on."
+ *
+ * Two more things make that sentence true, and both are needed:
+ *
+ * - **Every route but `/` is steam mode by construction.** `/about` and
+ *   `/play` exist only in the Steam layout, so on them the switch reads on
+ *   whatever the state says, and being there sets the state — which is what
+ *   carries a visitor who typed `/about` into the address bar back to the
+ *   profile rather than to a plain page they never chose. Turning the switch
+ *   off there goes to `/`, the only place the plain page exists.
+ * - **The links home have to be soft.** A plain `<a>` reloads the document
+ *   and rebuilds this provider at its default. See `NavLink` and `NavMark`.
+ *
+ * What still resets it is a reload of `/` itself; see the paragraph above on
+ * why persisting it is a bigger change.
  */
 const ViewModeContext = createContext<{
   showSteam: boolean;
   toggle: () => void;
   /**
-   * Whether a provider is actually above this. False in the default value, so
-   * `SimpleToggle` can render nothing outside one.
-   *
-   * It needs this because the switch now lives in `SiteNav`, and the nav is
-   * on `/about` and `/play` too — routes with no second view to switch to.
-   * Without the flag they would each get a control that reads as live and
-   * does nothing.
+   * Whether the switch should exist at all. False in the default value and
+   * when the provider is `enabled={false}`, which is the "Coming soon" cover:
+   * the plain page is the same content in another shape, so a switch there
+   * would be a door past it.
    */
   present: boolean;
 }>({
@@ -70,12 +89,43 @@ const ViewModeContext = createContext<{
   present: false,
 });
 
-export function ViewModeProvider({ children }: { children: ReactNode }) {
-  const [showSteam, setShowSteam] = useState(false);
-  const toggle = useCallback(() => setShowSteam((on) => !on), []);
+export function ViewModeProvider({
+  children,
+  enabled = true,
+}: {
+  children: ReactNode;
+  enabled?: boolean;
+}) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [chosen, setChosen] = useState(false);
+
+  /* Anywhere but the home page is the Steam layout — see the note above. */
+  const forced = pathname !== "/";
+
+  /* Being on a Steam-only route counts as having chosen it, so the way back
+     to `/` lands on the profile. Derived as well as stored: `forced` makes
+     the switch read on from the server's first render, where an effect alone
+     would paint it off and flip it at hydration. */
+  useEffect(() => {
+    if (forced) setChosen(true);
+  }, [forced]);
+
+  const showSteam = chosen || forced;
+
+  const toggle = useCallback(() => {
+    if (forced) {
+      /* Off, from a page with no plain version: go to the one that has it. */
+      setChosen(false);
+      router.push("/");
+      return;
+    }
+    setChosen((on) => !on);
+  }, [forced, router]);
+
   const value = useMemo(
-    () => ({ showSteam, toggle, present: true }),
-    [showSteam, toggle],
+    () => ({ showSteam, toggle, present: enabled }),
+    [showSteam, toggle, enabled],
   );
 
   return (
@@ -111,8 +161,7 @@ export function useViewMode() {
 export function SimpleToggle() {
   const { showSteam, toggle, present } = useViewMode();
 
-  /* No provider above us — see `present`. The nav renders on routes that
-     have no second view, and a switch there would be a dead control. */
+  /* The cover is up, or there's no provider — see `present`. */
   if (!present) return null;
 
   return (

@@ -4,7 +4,13 @@ import "./globals.css";
 import AnimatedFavicon from "@/components/AnimatedFavicon";
 import MarkReveal from "@/components/MarkReveal";
 import { PlayModeProvider } from "@/components/PlayMode";
-import { profile, siteOrigin, tabName } from "@/lib/profile-data";
+import { ViewModeProvider } from "@/components/ViewMode";
+import {
+  privacyScreen,
+  profile,
+  siteOrigin,
+  tabName,
+} from "@/lib/profile-data";
 import { openGraphFor } from "@/lib/seo";
 
 /**
@@ -166,7 +172,13 @@ export default function RootLayout({
           `PlayMode.tsx`; the children stay server components.
         */}
         <PlayModeProvider>
-          <div className="relative">{children}</div>
+          {/* Which home page is showing. Up here for the same reason as the
+              one above — it has to outlive a route change, or steam mode
+              falls off on the way to `/about` and back. Off under the cover.
+              See `ViewMode.tsx`. */}
+          <ViewModeProvider enabled={!privacyScreen}>
+            <div className="relative">{children}</div>
+          </ViewModeProvider>
         </PlayModeProvider>
         {/* Swaps the static /icon for a stepped hop after hydration. Renders
             nothing; with JS off the static mark stays. */}
