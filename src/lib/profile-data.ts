@@ -551,7 +551,7 @@ export const awards: Award[] = [
   },
   {
     name: "Top 10%, final stage in YC apps for S26",
-    detail: "but doesn't everyone get this lol",
+    detail: "but doesn't everyone get this lol...",
     year: "2026",
   },
   {
