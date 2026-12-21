@@ -101,33 +101,36 @@ export const loves: string[] = [
 export type BioSegment = string | { text: string; href: string };
 
 /**
- * The paragraph on the simplistic home page, in the register of the two sites
- * Bradley sent — fujia09.github.io and kabir.sh. Both fold a work history into
- * two or three first-person sentences with the orgs linked inside them, and
- * that is what this is.
+ * The description on the simplistic home page: three short paragraphs, orgs
+ * linked in place.
  *
- * The first two paragraphs are transcribed off `roles` with nothing invented,
- * the startups sentence aside (see below)
- * — still **TODO(bradley)** in the sense that they're written *about* him
- * rather than *by* him, and a rewrite is welcome. The third is his own, given
- * verbatim in chat.
+ * **Brief and dense, at Bradley's request.** It was three long paragraphs
+ * that walked his history a role at a time; he pasted that text beside three
+ * classmates' bios and asked for "more of a brief and dense summary like
+ * these". What those have in common is the shape this now has: what he
+ * studies and what he's building now, then one "previously" line, then what
+ * he does outside it.
  *
- * **The startups sentence names the work, not the companies**, at Bradley's
- * request. It used to read "Autonomous Search and Hologram"; he asked for
- * both names gone and what he did there in their place, in his own rough
- * words: backend systems, then PR code review automation and harnesses for
- * creator inputs (the first), personalized agent sourcing outreach (the
- * second). **The second is worded off the code, not off that phrase**: the
- * Autonomous Search repos this account can see (`travislong/autonomous-sourcing`,
- * `brad945/sweeperAS`) are sourcing, screening, model judges and ranking, with
- * no outreach in them, and he had left the wording open. The first and the
- * Swarms list are his word alone; no repo for either is visible to check. Neither has a `roles` entry, so this sentence is the only place on
- * the site that work appears. Swarms AI is named and linked because he
- * already names it beside his own name in `stints`; the list after it is his
- * too. Don't put the two company names back.
+ * Nothing in it is new information; it is the old text compressed:
+ *   - Swarms AI moves up to "right now", beside DevEval, to agree with
+ *     `stints` (`curr = swarms ai`). The old text had two "now"s.
+ *   - **The startup work is still described, not attributed.** Hologram and
+ *     Autonomous Search were named once and he asked for both names gone;
+ *     don't put them back. "recruiting agents" is worded off the code
+ *     (`travislong/autonomous-sourcing`, `brad945/sweeperAS`: sourcing,
+ *     screening, model judges, ranking). "backend systems, automated PR
+ *     review" and the Swarms list are his word alone, with no repo visible
+ *     to check either against.
+ *   - "Next up, Salesforce" is `stints` again, linked where he linked it:
+ *     his LinkedIn post. The role isn't stated because he hasn't given one.
+ *   - Web Development at Berkeley and BRI Youth are out of the prose. Both
+ *     are still rows in the Experience list directly under it.
+ *   - The last line is his own paragraph, shortened. "(fade day trading)"
+ *     went with the length; say so if he wants the joke back.
  *
- * Lowercase on purpose, to sit with `aboutText` and the "i love" line above
- * it. Proper nouns keep their capitals.
+ * **Sentence case now**, where the old first two paragraphs were lowercase.
+ * All three of his examples are, and so was the one paragraph he had typed
+ * himself. The "i love" reel above it is still lowercase.
  *
  * The hrefs are written out rather than looked up from `roles` by org name.
  * That is a deliberate duplication: this is hand-written copy that someone
@@ -136,37 +139,25 @@ export type BioSegment = string | { text: string; href: string };
  */
 export const simpleBio: BioSegment[][] = [
   [
-    "hi, i'm bradley. i study Applied Math + CS at ",
+    "I study Applied Math + CS at ",
     { text: "UC Berkeley", href: "https://www.berkeley.edu" },
-    ". right now i'm a founding engineer at ",
-    { text: "DevEval", href: "https://deveval.com" },
-    ", building evidence-first technical interviews for AI-era hiring, and an industry developer at ",
-    { text: "Web Development at Berkeley", href: "https://webatberkeley.org" },
-    ".",
-  ],
-  [
-    "before that i did agent evaluation and harness work at ",
-    { text: "MedImpact", href: "https://www.medimpact.com" },
-    ", and modeled dining-hall waste against behavioral-economics theory at ",
-    { text: "UCSB", href: "https://www.ucsb.edu" },
-    ". i've worked at startups too: backend systems, then automated PR code review and harnesses for creator inputs; agents that source, screen and rank candidates for recruiters; and now at ",
+    ". Right now I build agent swarm frameworks, infra, MCPs and SDKs at ",
     { text: "Swarms AI", href: "https://swarms.ai" },
-    ", fullstack, data, MCPs and SDKs, and the frameworks and infra that agent swarms run on. further back i built website UI and taught math, violin and piano at ",
-    { text: "BRI Youth", href: "https://briyouth.wixsite.com/briyouth" },
+    ", and evidence-first technical interviews as a founding engineer at ",
+    { text: "DevEval", href: "https://deveval.com" },
     ".",
   ],
-  /*
-   * **His, verbatim, given in chat** — this replaces the draft that used to
-   * sit here, so the only thing left on this page that nobody wrote is the
-   * two paragraphs above, which are transcribed off `roles`.
-   *
-   * Note the casing: he typed this one in sentence case while `aboutText` and
-   * the two paragraphs above it are lowercase. Left exactly as he wrote it
-   * rather than harmonised, because changing someone's own words to match a
-   * house style is the thing this file exists not to do.
-   */
   [
-    "Outside, I play basketball and workout for fun. I also love to invest (fade day trading), playing CS2, tutoring violin and piano, and doing music composition/production.",
+    "Previously: agent evaluation and harnesses at ",
+    { text: "MedImpact", href: "https://www.medimpact.com" },
+    ", behavioral-economics research at ",
+    { text: "UCSB", href: "https://www.ucsb.edu" },
+    ", and startup work across backend systems, automated PR review and recruiting agents. Next up, ",
+    { text: "Salesforce", href: "https://lnkd.in/p/g4sSFmEp" },
+    ".",
+  ],
+  [
+    "Outside of work I play basketball, lift, invest, play CS2, teach violin and piano, and compose and produce music.",
   ],
 ];
 
