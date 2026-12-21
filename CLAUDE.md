@@ -799,9 +799,10 @@ accents used to have is moot while they stay unused.
   read as highlighters at 60/65/76%.
 - Fonts: Open Sans (display + body), JetBrains Mono (`.label` chrome
   only), Gabarito (`font-sign`, the "Coming soon" line and nothing else).
-  **The plain page is Arial throughout** (`font-arial` on `SimpleProfile`'s
-  root), at Bradley's request — a system font, so nothing is loaded and it
-  renders at 400 where the markup asks for 300. The Steam profile is not
+  **The plain page is SF Pro throughout** (`font-sf` on `SimpleProfile`'s
+  root; was Arial), at Bradley's request — named as the system face
+  (-apple-system), since SF Pro can't be shipped as a webfont, so nothing is
+  loaded; Windows shows Segoe UI, Android Roboto. The Steam profile is not
 
 ## Typography
 

@@ -352,15 +352,23 @@ const config: Config = {
          */
         sign: ["var(--font-sign)", "ui-sans-serif", "sans-serif"],
         /*
-         * The plain page, and only it — Bradley: "make all font ariel".
-         * A system face, so nothing is loaded: Arial ships with macOS, iOS
-         * and Windows, and the fallbacks are its metric-compatible stand-ins
-         * for the platforms that lack it (Liberation Sans on Linux; Android
-         * lands on its default sans). It has no 300, so `font-light` there
-         * renders at 400. The Steam profile stays Open Sans — that choice is
-         * about matching Steam and has nothing to do with this page.
+         * The plain page, and only it — Bradley: "make all font sf pro" (was
+         * Arial). SF Pro is Apple's and can't be shipped as a webfont, so this
+         * names the system face instead: -apple-system / BlinkMacSystemFont
+         * render SF Pro on macOS and iOS; Windows gets Segoe UI, Android
+         * Roboto. Nothing is downloaded. The Steam profile stays Open Sans.
          */
-        arial: ["Arial", "Helvetica", "Liberation Sans", "sans-serif"],
+        sf: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "SF Pro Text",
+          "SF Pro Display",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif",
+        ],
         mono: [
           "var(--font-mono)",
           "ui-monospace",

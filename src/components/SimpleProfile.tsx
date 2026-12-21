@@ -89,9 +89,9 @@ export default function SimpleProfile({
   const shown = roles.filter((role) => !role.hidden);
 
   return (
-    /* `font-arial` on the root so every line of text here inherits it,
+    /* `font-sf` on the root so every line of text here inherits it,
        the bare nav's switch included. See the token in the Tailwind config. */
-    <div className="min-h-screen bg-base font-arial">
+    <div className="min-h-screen bg-base font-sf">
       {/*
         The nav, rendered with everything but the view switch hidden.
 
