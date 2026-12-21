@@ -122,15 +122,17 @@ export type BioSegment = string | { text: string; href: string };
  * What moved rather than went:
  *   - Swarms AI sits under "right now", beside DevEval and WDB, to agree
  *     with `stints` (`curr = swarms ai`). The long version had two "now"s.
- *   - **The startup work is still described, not attributed.** Hologram and
+ *   - **The startup work is still described, not named.** Hologram and
  *     Autonomous Search were named once and he asked for both names gone;
- *     don't put them back. The recruiting-agents clause is worded off the
+ *     don't put them back. The one exception he asked for: "recruiters"
+ *     links to autonomoussearch.io, with the name itself left out of the
+ *     text. The recruiting-agents clause is worded off the
  *     code (`travislong/autonomous-sourcing`, `brad945/sweeperAS`: sourcing,
  *     screening, model judges, ranking). The backend / PR review / creator
  *     harness clause and the Swarms list are his word alone, with no repo
  *     visible to check either against.
- *   - "Next up, Salesforce" is the one addition, from `stints`, linked where
- *     he linked it: his LinkedIn post. No role, because he hasn't given one.
+ *   - "Next up, Salesforce" was added from `stints` and later removed at his
+ *     request; don't put it back.
  *
  * **Sentence case now**, where the old first two paragraphs were lowercase.
  * All three of his examples are, and so was the one paragraph he had typed
@@ -158,10 +160,10 @@ export const simpleBio: BioSegment[][] = [
     { text: "MedImpact", href: "https://www.medimpact.com" },
     "; modeling dining-hall waste against behavioral-economics theory at ",
     { text: "UCSB", href: "https://www.ucsb.edu" },
-    "; startup work on backend systems, automated PR code review and harnesses for creator inputs, and agents that source, screen and rank candidates for recruiters; and website UI plus math, violin and piano teaching at ",
+    "; startup work on backend systems, automated PR code review and harnesses for creator inputs, and agents that source, screen and rank candidates for ",
+    { text: "recruiters", href: "https://autonomoussearch.io" },
+    "; and website UI plus math, violin and piano teaching at ",
     { text: "BRI Youth", href: "https://briyouth.wixsite.com/briyouth" },
-    ". Next up, ",
-    { text: "Salesforce", href: "https://lnkd.in/p/g4sSFmEp" },
     ".",
   ],
   [
