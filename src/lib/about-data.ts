@@ -111,22 +111,26 @@ export type BioSegment = string | { text: string; href: string };
  * studies and what he's building now, then one "previously" line, then what
  * he does outside it.
  *
- * Nothing in it is new information; it is the old text compressed:
- *   - Swarms AI moves up to "right now", beside DevEval, to agree with
- *     `stints` (`curr = swarms ai`). The old text had two "now"s.
+ * **Shorter, with nothing left out.** The first compression dropped things
+ * — Web Development at Berkeley, BRI Youth, what the UCSB research was, the
+ * creator-input harnesses, "(fade day trading)" — and Bradley sent it back:
+ * "i didnt want you to lessen any of the expereinces … shorten but not skip
+ * over anything". So every experience in the long version is here, and the
+ * saving comes from the connective words only. Don't trim an item to make
+ * it tighter; cut a clause's glue instead.
+ *
+ * What moved rather than went:
+ *   - Swarms AI sits under "right now", beside DevEval and WDB, to agree
+ *     with `stints` (`curr = swarms ai`). The long version had two "now"s.
  *   - **The startup work is still described, not attributed.** Hologram and
  *     Autonomous Search were named once and he asked for both names gone;
- *     don't put them back. "recruiting agents" is worded off the code
- *     (`travislong/autonomous-sourcing`, `brad945/sweeperAS`: sourcing,
- *     screening, model judges, ranking). "backend systems, automated PR
- *     review" and the Swarms list are his word alone, with no repo visible
- *     to check either against.
- *   - "Next up, Salesforce" is `stints` again, linked where he linked it:
- *     his LinkedIn post. The role isn't stated because he hasn't given one.
- *   - Web Development at Berkeley and BRI Youth are out of the prose. Both
- *     are still rows in the Experience list directly under it.
- *   - The last line is his own paragraph, shortened. "(fade day trading)"
- *     went with the length; say so if he wants the joke back.
+ *     don't put them back. The recruiting-agents clause is worded off the
+ *     code (`travislong/autonomous-sourcing`, `brad945/sweeperAS`: sourcing,
+ *     screening, model judges, ranking). The backend / PR review / creator
+ *     harness clause and the Swarms list are his word alone, with no repo
+ *     visible to check either against.
+ *   - "Next up, Salesforce" is the one addition, from `stints`, linked where
+ *     he linked it: his LinkedIn post. No role, because he hasn't given one.
  *
  * **Sentence case now**, where the old first two paragraphs were lowercase.
  * All three of his examples are, and so was the one paragraph he had typed
@@ -141,23 +145,27 @@ export const simpleBio: BioSegment[][] = [
   [
     "I study Applied Math + CS at ",
     { text: "UC Berkeley", href: "https://www.berkeley.edu" },
-    ". Right now I build agent swarm frameworks, infra, MCPs and SDKs at ",
-    { text: "Swarms AI", href: "https://swarms.ai" },
-    ", and evidence-first technical interviews as a founding engineer at ",
+    ". Right now I'm a founding engineer at ",
     { text: "DevEval", href: "https://deveval.com" },
-    ".",
+    ", building evidence-first technical interviews for AI-era hiring, an industry developer at ",
+    { text: "Web Development at Berkeley", href: "https://webatberkeley.org" },
+    ", and at ",
+    { text: "Swarms AI", href: "https://swarms.ai" },
+    " doing fullstack, data, MCPs and SDKs, and the frameworks and infra agent swarms run on.",
   ],
   [
     "Previously: agent evaluation and harnesses at ",
     { text: "MedImpact", href: "https://www.medimpact.com" },
-    ", behavioral-economics research at ",
+    "; modeling dining-hall waste against behavioral-economics theory at ",
     { text: "UCSB", href: "https://www.ucsb.edu" },
-    ", and startup work across backend systems, automated PR review and recruiting agents. Next up, ",
+    "; startup work on backend systems, automated PR code review and harnesses for creator inputs, and agents that source, screen and rank candidates for recruiters; and website UI plus math, violin and piano teaching at ",
+    { text: "BRI Youth", href: "https://briyouth.wixsite.com/briyouth" },
+    ". Next up, ",
     { text: "Salesforce", href: "https://lnkd.in/p/g4sSFmEp" },
     ".",
   ],
   [
-    "Outside of work I play basketball, lift, invest, play CS2, teach violin and piano, and compose and produce music.",
+    "Outside of work I play basketball, work out, invest (fade day trading), play CS2, tutor violin and piano, and compose and produce music.",
   ],
 ];
 
