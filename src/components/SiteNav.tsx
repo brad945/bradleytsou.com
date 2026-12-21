@@ -99,16 +99,16 @@ export default function SiteNav({
 }: {
   stats: GitHubStats | null;
   /**
-   * Render the row's geometry with everything but the mark and the view
-   * switch hidden.
+   * Render the row's geometry with only the nav items hidden: the mark,
+   * the view switch and the user block all show.
    *
    * The simplistic page has no nav, but it needs the switch to land on the
    * same pixel it does here — and since the switch is *centred in the gap*
    * between the items and the user block, where it sits depends on how wide
    * both of those are. No constant can track that. So that page renders this
-   * component instead, bare: the items and the user block still take their
-   * space and still size the gap, they just paint nothing. The mark is the
-   * exception and is shown — it is what summons the 3D one.
+   * component instead, bare: the items still take their space and still
+   * size the gap, they just paint nothing. The mark is shown because it
+   * summons the 3D one, and the user block because he asked for it.
    *
    * `visibility: hidden` rather than `display: none` is the whole mechanism —
    * it keeps the boxes in the layout while taking them out of the paint, the
@@ -242,7 +242,10 @@ export default function SiteNav({
           */
           <HoverNote
             note="pulled live from cashapp api"
-            className={`inline-flex ${bare ? "invisible" : ""}`}
+            /* Shown on the plain page as well, at Bradley's request — with
+               the mark and the switch, the third part of the `bare` nav
+               that paints. Only the five nav items are still hidden there. */
+            className="inline-flex"
           >
             <a
               href={stats.profileUrl}
