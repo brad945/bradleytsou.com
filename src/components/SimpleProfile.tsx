@@ -262,7 +262,7 @@ export default function SimpleProfile({
               Same shape as the rows above it so the two read as one column of
               facts, which they are.
             */}
-            <h2 className="mt-10 text-[13px] font-normal text-bright/55">
+            <h2 className="mt-6 text-[13px] font-normal text-bright/55">
               Awards
             </h2>
             <ul className="mt-2 space-y-2">
