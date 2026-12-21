@@ -187,28 +187,26 @@ export default function SimpleProfile({
             </div>
 
             {/*
-              One lowercase row with middle dots, which is how both reference
-              sites present contact. Lowercased at render rather than in
-              `profile-data`, because the labels are shared with the dense
-              page's icon row, where they're `title` text and `aria-label`s.
+              One lowercase row. It had faint middle dots between the links,
+              the way both reference sites set contact, and Bradley asked for
+              them gone — so the spacing is a flex gap and the underlines are
+              what separate one link from the next. Wraps on a phone.
+
+              Lowercased at render rather than in `profile-data`, because the
+              labels are shared with the dense page's icon row, where they're
+              `title` text and `aria-label`s.
             */}
-            <p className="mt-7 text-[14px]">
-              {links.map((social, i) => (
-                <span key={social.label}>
-                  {i > 0 && (
-                    <span className="px-2 text-bright/30" aria-hidden>
-                      ·
-                    </span>
-                  )}
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-bright underline decoration-bright/40 underline-offset-2 transition-colors hover:text-link hover:decoration-link"
-                  >
-                    {social.label.toLowerCase()}
-                  </a>
-                </span>
+            <p className="mt-7 flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
+              {links.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-bright underline decoration-bright/40 underline-offset-2 transition-colors hover:text-link hover:decoration-link"
+                >
+                  {social.label.toLowerCase()}
+                </a>
               ))}
             </p>
 
