@@ -122,9 +122,9 @@ export type BioSegment = string | { text: string; href: string };
  * What moved rather than went:
  *   - Swarms AI sits under "right now", beside DevEval and WDB, to agree
  *     with `stints` (`curr = swarms ai`). The long version had two "now"s.
- *   - **The startup work is still described, not named.** Hologram and
- *     Autonomous Search were named once and he asked for both names gone;
- *     don't put them back. The one exception he asked for: "currently
+ *   - **Startup names, by his call (2026-12-20):** backend systems at
+ *     DevEval, PR code review + creator-input harnesses at Hologram (plain
+ *     text until he gives Hologram's URL). Autonomous Search stays unnamed; "currently
  *     scouting", after "recruiters", links to autonomoussearch.io, with the
  *     name itself left out of the text. The recruiting-agents clause is worded off the
  *     code (`travislong/autonomous-sourcing`, `brad945/sweeperAS`: sourcing,
@@ -160,7 +160,9 @@ export const simpleBio: BioSegment[][] = [
     { text: "MedImpact", href: "https://www.medimpact.com" },
     "; modeling dining-hall waste against behavioral-economics theory at ",
     { text: "UCSB", href: "https://www.ucsb.edu" },
-    "; startup work on backend systems, automated PR code review and harnesses for creator inputs, and agents that source, screen and rank candidates for recruiters, ",
+    "; startup work on backend systems at ",
+    { text: "DevEval", href: "https://deveval.com" },
+    ", automated PR code review and harnesses for creator inputs at Hologram, and agents that source, screen and rank candidates for recruiters, ",
     { text: "currently scouting", href: "https://autonomoussearch.io" },
     "; and website UI plus math, violin and piano teaching at ",
     { text: "BRI Youth", href: "https://briyouth.wixsite.com/briyouth" },
