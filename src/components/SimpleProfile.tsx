@@ -49,7 +49,7 @@ import { awards, profile, roles, socials, stints } from "@/lib/profile-data";
 /** One run of prose, with its links rendered in place. See `BioSegment`. */
 function Paragraph({ segments }: { segments: BioSegment[] }) {
   return (
-    <p className="mt-4 text-[15px] leading-[1.75] text-bright">
+    <p className="mt-4 text-[15px] leading-[1.55] text-bright">
       {segments.map((segment, i) =>
         typeof segment === "string" ? (
           <span key={i}>{segment}</span>
