@@ -123,8 +123,8 @@ export type BioSegment = string | { text: string; href: string };
  *   - Swarms AI sits under "right now", beside DevEval and WDB, to agree
  *     with `stints` (`curr = swarms ai`). The long version had two "now"s.
  *   - **Startup names, by his call (2026-12-20):** backend systems at
- *     DevEval, PR code review + creator-input harnesses at Hologram (plain
- *     text until he gives Hologram's URL). Autonomous Search stays unnamed; "currently
+ *     DevEval, PR code review + creator-input harnesses at Hologram (linked to
+ *     makehologram.com/templates). Autonomous Search stays unnamed; "currently
  *     scouting", after "recruiters", links to autonomoussearch.io, with the
  *     name itself left out of the text. The recruiting-agents clause is worded off the
  *     code (`travislong/autonomous-sourcing`, `brad945/sweeperAS`: sourcing,
@@ -162,7 +162,9 @@ export const simpleBio: BioSegment[][] = [
     { text: "UCSB", href: "https://www.ucsb.edu" },
     "; startup work on backend systems at ",
     { text: "DevEval", href: "https://deveval.com" },
-    ", automated PR code review and harnesses for creator inputs at Hologram, and agents that source, screen and rank candidates for recruiters, ",
+    ", automated PR code review and harnesses for creator inputs at ",
+    { text: "Hologram", href: "https://makehologram.com/templates" },
+    ", and agents that source, screen and rank candidates for recruiters, ",
     { text: "currently scouting", href: "https://autonomoussearch.io" },
     "; and website UI plus math, violin and piano teaching at ",
     { text: "BRI Youth", href: "https://briyouth.wixsite.com/briyouth" },
