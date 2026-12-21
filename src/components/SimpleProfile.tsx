@@ -89,7 +89,9 @@ export default function SimpleProfile({
   const shown = roles.filter((role) => !role.hidden);
 
   return (
-    <div className="min-h-screen bg-base">
+    /* `font-arial` on the root so every line of text here inherits it,
+       the bare nav's switch included. See the token in the Tailwind config. */
+    <div className="min-h-screen bg-base font-arial">
       {/*
         The nav, rendered with everything but the view switch hidden.
 
@@ -135,8 +137,10 @@ export default function SimpleProfile({
 
           <div className="min-w-0 flex-1">
             {/*
-              Name, then `stints` to its right in mono — it's written as
-              three assignments, so it's set like code, one per line.
+              Name, then `stints` to its right, one assignment per line. It
+              was set in mono, like code, until he asked for every font on
+              this page to be Arial; the measurements below were taken in
+              mono, and Arial is narrower, so they are upper bounds now.
 
               Stacked rather than on one comma-separated line because that
               line doesn't fit: the name is ~215px of a ~532px column and 52
@@ -154,7 +158,7 @@ export default function SimpleProfile({
               <h1 className="text-[30px] font-light leading-tight text-bright">
                 {profile.name}
               </h1>
-              <p className="font-mono text-[13px] leading-[16px] text-bright/70">
+              <p className="text-[13px] leading-[16px] text-bright/70">
                 {stints.map((stint) => (
                   <span key={stint.key} className="block whitespace-nowrap">
                     <span className="text-bright/40">{stint.key} = </span>

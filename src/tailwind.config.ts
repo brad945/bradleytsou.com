@@ -351,6 +351,16 @@ const config: Config = {
          * typography, which is one family at light weights.
          */
         sign: ["var(--font-sign)", "ui-sans-serif", "sans-serif"],
+        /*
+         * The plain page, and only it — Bradley: "make all font ariel".
+         * A system face, so nothing is loaded: Arial ships with macOS, iOS
+         * and Windows, and the fallbacks are its metric-compatible stand-ins
+         * for the platforms that lack it (Liberation Sans on Linux; Android
+         * lands on its default sans). It has no 300, so `font-light` there
+         * renders at 400. The Steam profile stays Open Sans — that choice is
+         * about matching Steam and has nothing to do with this page.
+         */
+        arial: ["Arial", "Helvetica", "Liberation Sans", "sans-serif"],
         mono: [
           "var(--font-mono)",
           "ui-monospace",
