@@ -683,6 +683,16 @@ class would stop emitting.
   soft** — `NavLink` and `NavMark` use the router off `/`, since a plain `<a>`
   reloads and rebuilds the state at its default. A reload of `/` still resets
   it.
+  **The 3D `bt.` works on the plain page too**, at Bradley's request, by the
+  same gesture: the nav's flat mark is the one part of the `bare` nav that is
+  shown, and hovering it falls and summons the two halves. Three things had
+  to change for a page with no profile column: `NavMark` falls past the nav's
+  bottom edge when there is no `<main>`; `MarkReveal`'s frames sit above the
+  page and **clip** (`overflow-hidden`, one gutter wide) rather than hiding at
+  `-z-10`, because the plain root is one opaque sheet and a slide behind it
+  is a slide nobody sees; and switching views puts the mark away, since each
+  view mounts its own flat mark. The gutters are still measured against the
+  990px Steam column, so the glyphs stand where they do on the profile.
   Unpersisted React state, because the server can't read `localStorage` and
   persisting it would paint the dense page first; both trees are built
   server-side and `ProfileView` mounts one, since `display: none` would leave

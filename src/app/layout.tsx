@@ -160,9 +160,9 @@ export default function RootLayout({
           profile column.
 
           Renders nothing until the gesture completes, so three.js is never
-          fetched for a visitor who doesn't do it.
+          fetched for a visitor who doesn't do it. Mounted below, inside
+          `ViewModeProvider`.
         */}
-        <MarkReveal />
         {/*
           Holds whether play mode is unlocked, for this page view only — the
           Tech Stack easter egg sets it and `/play` reads it. It lives up here
@@ -177,6 +177,11 @@ export default function RootLayout({
               falls off on the way to `/about` and back. Off under the cover.
               See `ViewMode.tsx`. */}
           <ViewModeProvider enabled={!privacyScreen}>
+            {/* Inside the provider because it reads which view is up, and
+                still a DOM sibling just ahead of the wrapper below, which is
+                the placement the note above depends on — providers render
+                no element. */}
+            <MarkReveal />
             <div className="relative">{children}</div>
           </ViewModeProvider>
         </PlayModeProvider>

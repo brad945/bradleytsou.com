@@ -110,6 +110,18 @@ export default function NavMark() {
     return () => window.removeEventListener("bt:reset", back);
   }, []);
 
+  /*
+   * The two timers a fall starts, cancelled if this mark unmounts first.
+   * Each view of the home page renders its own mark, so flipping the view
+   * switch mid-fall used to leave the old one's `bt:reveal` in flight: the
+   * 3D mark then arrived beside a fresh flat one that had never fallen.
+   */
+  const timers = useRef<number[]>([]);
+  useEffect(
+    () => () => timers.current.forEach((t) => window.clearTimeout(t)),
+    [],
+  );
+
   function fall() {
     if (falling) return;
     if (window.innerWidth < MIN_VW) return;
@@ -124,10 +136,19 @@ export default function NavMark() {
      * a constant would get wrong.
      */
     const mark = ref.current?.getBoundingClientRect();
-    const main = document.querySelector("main")?.getBoundingClientRect();
-    if (!mark || !main) return;
+    /*
+     * The plain home page has no `<main>` — it is one column of text, not a
+     * profile block — so there the edge to fall past is the bottom of the
+     * nav row itself, which is where the mark's own clip ends anyway. Without
+     * this fallback the fall bailed out on that page and the 3D mark could
+     * never be summoned from it.
+     */
+    const edge =
+      document.querySelector("main")?.getBoundingClientRect().top ??
+      ref.current?.closest("nav")?.getBoundingClientRect().bottom;
+    if (!mark || edge === undefined) return;
 
-    const px = Math.max(0, main.top - mark.top) + mark.height + 24;
+    const px = Math.max(0, edge - mark.top) + mark.height + 24;
     ref.current?.style.setProperty(
       "--fall",
       `${Math.round(px * UNITS_PER_PX)}px`,
@@ -139,11 +160,13 @@ export default function NavMark() {
      * starts 220ms late. The link goes inert then, and the reveal follows
      * roughly half a second after that.
      */
-    window.setTimeout(() => setGone(true), 1380);
-    window.setTimeout(
-      () => window.dispatchEvent(new CustomEvent("bt:reveal")),
-      1500,
-    );
+    timers.current = [
+      window.setTimeout(() => setGone(true), 1380),
+      window.setTimeout(
+        () => window.dispatchEvent(new CustomEvent("bt:reveal")),
+        1500,
+      ),
+    ];
   }
 
   return (

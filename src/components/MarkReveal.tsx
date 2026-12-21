@@ -15,6 +15,7 @@ import {
   type ProbeRef,
   type Shot,
 } from "@/lib/mark-hit";
+import { useViewMode } from "@/components/ViewMode";
 
 /**
  * The 3D mark, cut in half and sliding out from behind the profile block into
@@ -251,7 +252,10 @@ function Half({
   probeRef,
   onFire,
   dotGone,
+  plain,
 }: {
+  /** On the plain home page — see the frame's className below. */
+  plain: boolean;
   side: "left" | "right";
   open: boolean;
   onReady: () => void;
@@ -397,7 +401,26 @@ function Half({
       aria-hidden
       className={`pointer-events-none fixed inset-y-0 hidden w-[calc((100vw-990px)/2)] items-center justify-center xl:flex ${
         right ? "right-0" : "left-0"
-      } ${settled ? "z-10" : "-z-10"}`}
+      } ${
+        /*
+          **The plain page clips where the Steam page hides.** There the
+          halves slide at `-z-10`, under the profile column, and that column
+          is what makes them read as coming out from behind something. The
+          plain page has no column: its root is one opaque `bg-base` sheet
+          across the whole viewport (it exists to cover the starfield), so
+          anything behind it is behind all of it and the slide would run
+          unseen and then pop in at the end.
+
+          So here the frame stays above the page and clips instead. It is
+          exactly one gutter wide and the closed position is a full-width
+          translate out of it, which makes `overflow-hidden` on the frame the
+          same edge the column used to be: the glyph emerges from the line
+          where the Steam column would stand. Nothing else needs the
+          overflow — the pellets are portalled to `document.body`, and the
+          knockback and the roll happen inside the canvas.
+        */
+        plain ? "z-10 overflow-hidden" : settled ? "z-10" : "-z-10"
+      }`}
     >
       {/*
         The slide. The box is exactly the black column's width, so the model
@@ -528,6 +551,22 @@ function Half({
 
 export default function MarkReveal() {
   const [state, setState] = useState<"idle" | "out">("idle");
+  /*
+   * Which home page is up. `present` is false under the "Coming soon" cover,
+   * where `showSteam` reads false and the page is the Steam one regardless.
+   */
+  const { showSteam, present } = useViewMode();
+  const plain = present && !showSteam;
+
+  /*
+   * Switching views puts the mark away. Each view renders its own `NavMark`,
+   * so the switch mounts a fresh flat mark in the nav — and with the 3D one
+   * still out there would be two of them, the flat one live and ready to
+   * fall a second time onto a reveal that is already there.
+   */
+  useEffect(() => {
+    setState("idle");
+  }, [plain]);
   /*
    * Separate from `state`, and flipped by the model rather than by a timer.
    *
@@ -726,6 +765,7 @@ export default function MarkReveal() {
   return (
     <>
       <Half
+        plain={plain}
         side="left"
         open={open}
         onReady={onReady}
@@ -734,6 +774,7 @@ export default function MarkReveal() {
         hitAt={hitB}
       />
       <Half
+        plain={plain}
         side="right"
         open={open}
         onReady={onReady}

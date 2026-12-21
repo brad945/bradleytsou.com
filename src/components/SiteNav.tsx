@@ -99,14 +99,16 @@ export default function SiteNav({
 }: {
   stats: GitHubStats | null;
   /**
-   * Render the row's geometry with everything but the view switch hidden.
+   * Render the row's geometry with everything but the mark and the view
+   * switch hidden.
    *
    * The simplistic page has no nav, but it needs the switch to land on the
    * same pixel it does here — and since the switch is *centred in the gap*
    * between the items and the user block, where it sits depends on how wide
    * both of those are. No constant can track that. So that page renders this
-   * component instead, bare: the mark, the items and the user block still
-   * take their space and still size the gap, they just paint nothing.
+   * component instead, bare: the items and the user block still take their
+   * space and still size the gap, they just paint nothing. The mark is the
+   * exception and is shown — it is what summons the 3D one.
    *
    * `visibility: hidden` rather than `display: none` is the whole mechanism —
    * it keeps the boxes in the layout while taking them out of the paint, the
@@ -114,9 +116,6 @@ export default function SiteNav({
    */
   bare?: boolean;
 }) {
-  /* Occupies its space, paints nothing. `contents` when not bare, so the
-     ordinary nav lays out exactly as it did before this prop existed. */
-  const ghost = bare ? "invisible" : "contents";
 
   return (
     <nav className={bare ? "bg-transparent" : "bg-chrome"}>
@@ -159,9 +158,13 @@ export default function SiteNav({
           component — see `NavMark`, which also carries the reasoning for
           `/#top`, the per-glyph stagger and the `overflow-visible`.
         */}
-        <span className={ghost}>
-          <NavMark />
-        </span>
+        {/*
+          Shown on the plain page too, the one part of the bare nav that is.
+          Bradley asked for the 3D `bt.` there "as well", and this mark is
+          the gesture that summons it: with it hidden the reveal had no way
+          to start on the page a visitor lands on.
+        */}
+        <NavMark />
 
         {/*
           Spacer. With the one holding the switch below, the row's free space
