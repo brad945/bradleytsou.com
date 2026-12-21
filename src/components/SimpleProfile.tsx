@@ -141,15 +141,20 @@ export default function SimpleProfile({
               Stacked rather than on one comma-separated line because that
               line doesn't fit: the name is ~215px of a ~532px column and 52
               mono characters need ~375px at any size worth reading, so it
-              wrapped under the name, which is not "to the right of". Three
-              11px lines at 13px leading are 39px, the height of the name's
-              own line box, so the block sits beside it as one object.
+              wrapped under the name, which is not "to the right of".
+
+              13px on 16px leading, up from 11 on 13 because he asked for it
+              "a bit bigger". That makes the block 48px against the name's
+              ~38px line box, so it now stands a little taller than the name
+              rather than matching it; `items-center` keeps the two centred
+              on each other. The widest line is ~135px, well inside the
+              ~300px beside the name.
             */}
             <div className="flex items-center gap-5">
               <h1 className="text-[30px] font-light leading-tight text-bright">
                 {profile.name}
               </h1>
-              <p className="font-mono text-[11px] leading-[13px] text-bright/70">
+              <p className="font-mono text-[13px] leading-[16px] text-bright/70">
                 {stints.map((stint) => (
                   <span key={stint.key} className="block whitespace-nowrap">
                     <span className="text-bright/40">{stint.key} = </span>
